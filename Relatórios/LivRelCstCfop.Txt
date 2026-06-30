@@ -1,0 +1,3 @@
+Titulo                                  NomedoRpt
+Entradas e Saidas Cst x Cfop            LivCstCfop.Rpt
+Entradas e Saidas Cst x Cfop Analitico  LivCstCfopAn.Rpt

@@ -1,0 +1,5 @@
+Titulo                                  NomedoRpt
+Geral (Lancamento+Vinculo+CCusto)       ContLancamentoRel.rpt
+Data                                    ContLancamentoData.rpt
+CCusto                                  ContLancamentoCcusto.rpt
+Vinculo                                 ContLancamentoVinculo.rpt

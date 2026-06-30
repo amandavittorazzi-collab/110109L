@@ -1,0 +1,5 @@
+Titulo                                  NomedoRpt
+Diário Conta                            ContDiarioConta.rpt
+Diário Conta - Pagina                   ContDiarioContaPg.rpt
+Diário D/C                              ContDiarioDC.rpt
+Diário D/C - Pagina                     ContDiarioDCPg.rpt

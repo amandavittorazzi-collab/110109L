@@ -1,0 +1,6 @@
+Titulo                                  NomedoRpt
+Correçao Monetaria                      CafBensCorrecao.rpt
+Correçao Monetaria Anual                CafBensCorrMonAnual.rpt 
+Mapa Resumo Analitico                   CafBensCorrMapa.rpt
+Mapa Resumo Sintético                   CafBensCorrMapaII.rpt
+

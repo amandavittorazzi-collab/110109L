@@ -1,0 +1,1477 @@
+VERSION 5.00
+Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "threed32.ocx"
+Object = "{00025600-0000-0000-C000-000000000046}#5.2#0"; "Crystl32.OCX"
+Object = "{831FDD16-0C5C-11D2-A9FC-0000F8754DA1}#2.2#0"; "MSCOMCTL.OCX"
+Begin VB.Form FrmContSpedTabDinamicaPres 
+   Caption         =   "Cadastro da Tabela Dinâmica-Presumido (P200)"
+   ClientHeight    =   6375
+   ClientLeft      =   60
+   ClientTop       =   345
+   ClientWidth     =   11475
+   BeginProperty Font 
+      Name            =   "Arial"
+      Size            =   8.25
+      Charset         =   0
+      Weight          =   400
+      Underline       =   0   'False
+      Italic          =   0   'False
+      Strikethrough   =   0   'False
+   EndProperty
+   Icon            =   "FrmContSpedTabDinamicaPres.frx":0000
+   LinkTopic       =   "Form1"
+   LockControls    =   -1  'True
+   MaxButton       =   0   'False
+   MDIChild        =   -1  'True
+   ScaleHeight     =   6375
+   ScaleWidth      =   11475
+   Begin VB.Frame FrmPrincipal 
+      Height          =   5925
+      Left            =   0
+      TabIndex        =   0
+      Top             =   420
+      Width           =   11355
+      Begin VB.TextBox TxtOrdem 
+         Alignment       =   2  'Center
+         Height          =   315
+         Left            =   8160
+         MaxLength       =   3
+         TabIndex        =   12
+         Top             =   1680
+         Width           =   580
+      End
+      Begin VB.TextBox TxtLinha_Ecf 
+         Alignment       =   2  'Center
+         Height          =   315
+         Left            =   8160
+         MaxLength       =   3
+         TabIndex        =   18
+         Top             =   2490
+         Width           =   580
+      End
+      Begin VB.TextBox TxtCodigo 
+         Alignment       =   2  'Center
+         Height          =   315
+         Left            =   1410
+         MaxLength       =   10
+         TabIndex        =   2
+         Top             =   630
+         Width           =   1140
+      End
+      Begin VB.TextBox TxtDescricao 
+         Height          =   315
+         Left            =   1410
+         MaxLength       =   150
+         TabIndex        =   4
+         Top             =   990
+         Width           =   8000
+      End
+      Begin VB.TextBox TxtDt_Ini 
+         Alignment       =   2  'Center
+         Height          =   315
+         Left            =   1410
+         MaxLength       =   10
+         TabIndex        =   6
+         Top             =   1350
+         Width           =   1200
+      End
+      Begin VB.TextBox TxtDt_Fim 
+         Alignment       =   2  'Center
+         Height          =   315
+         Left            =   6150
+         MaxLength       =   10
+         TabIndex        =   8
+         Top             =   1350
+         Width           =   1200
+      End
+      Begin VB.TextBox TxtTipo 
+         Alignment       =   2  'Center
+         Height          =   315
+         Left            =   1410
+         MaxLength       =   3
+         TabIndex        =   16
+         Top             =   2490
+         Width           =   580
+      End
+      Begin VB.TextBox TxtFormato 
+         Alignment       =   2  'Center
+         Height          =   315
+         Left            =   1410
+         MaxLength       =   2
+         TabIndex        =   10
+         Top             =   1680
+         Width           =   420
+      End
+      Begin VB.TextBox TxtFormula 
+         Height          =   465
+         Left            =   1410
+         MaxLength       =   255
+         MultiLine       =   -1  'True
+         ScrollBars      =   2  'Vertical
+         TabIndex        =   14
+         Top             =   2010
+         Width           =   7350
+      End
+      Begin Threed.SSCommand Gravar 
+         Height          =   495
+         Left            =   120
+         TabIndex        =   19
+         Top             =   5100
+         Width           =   11115
+         _Version        =   65536
+         _ExtentX        =   19288
+         _ExtentY        =   873
+         _StockProps     =   78
+         Caption         =   "&Gravar"
+         BevelWidth      =   5
+      End
+      Begin Threed.SSCommand Primeiro 
+         Height          =   360
+         Left            =   240
+         TabIndex        =   20
+         Top             =   5160
+         Width           =   360
+         _Version        =   65536
+         _ExtentX        =   635
+         _ExtentY        =   635
+         _StockProps     =   78
+         AutoSize        =   2
+         Picture         =   "FrmContSpedTabDinamicaPres.frx":08CA
+      End
+      Begin Threed.SSCommand Anterior 
+         Height          =   360
+         Left            =   600
+         TabIndex        =   21
+         Top             =   5160
+         Width           =   360
+         _Version        =   65536
+         _ExtentX        =   635
+         _ExtentY        =   635
+         _StockProps     =   78
+         AutoSize        =   2
+         Picture         =   "FrmContSpedTabDinamicaPres.frx":101C
+      End
+      Begin MSComctlLib.Slider Navega 
+         Height          =   390
+         Left            =   960
+         TabIndex        =   22
+         Top             =   5160
+         Width           =   2955
+         _ExtentX        =   5212
+         _ExtentY        =   688
+         _Version        =   393216
+         TickStyle       =   3
+      End
+      Begin Threed.SSCommand Proximo 
+         Height          =   360
+         Left            =   4020
+         TabIndex        =   23
+         Top             =   5160
+         Width           =   360
+         _Version        =   65536
+         _ExtentX        =   635
+         _ExtentY        =   635
+         _StockProps     =   78
+         AutoSize        =   2
+         Picture         =   "FrmContSpedTabDinamicaPres.frx":176E
+      End
+      Begin Threed.SSCommand Ultimo 
+         Height          =   360
+         Left            =   4380
+         TabIndex        =   24
+         Top             =   5160
+         Width           =   360
+         _Version        =   65536
+         _ExtentX        =   635
+         _ExtentY        =   635
+         _StockProps     =   78
+         AutoSize        =   2
+         Picture         =   "FrmContSpedTabDinamicaPres.frx":1EC0
+      End
+      Begin Threed.SSCommand CmdAtualizar 
+         Height          =   360
+         Left            =   4740
+         TabIndex        =   25
+         Top             =   5160
+         Visible         =   0   'False
+         Width           =   360
+         _Version        =   65536
+         _ExtentX        =   1667
+         _ExtentY        =   1482
+         _StockProps     =   78
+         Picture         =   "FrmContSpedTabDinamicaPres.frx":2612
+      End
+      Begin VB.OptionButton OptCodigo 
+         Caption         =   "Código"
+         Height          =   315
+         Left            =   5535
+         TabIndex        =   26
+         Top             =   5220
+         Width           =   1000
+      End
+      Begin VB.OptionButton OptDescricao 
+         Caption         =   "Descrição"
+         Height          =   315
+         Left            =   7360
+         TabIndex        =   27
+         Top             =   5220
+         Width           =   1500
+      End
+      Begin Crystal.CrystalReport Imprimir 
+         Left            =   10860
+         Top             =   5520
+         _ExtentX        =   741
+         _ExtentY        =   741
+         _Version        =   348160
+         WindowControlBox=   -1  'True
+         WindowMaxButton =   -1  'True
+         WindowMinButton =   -1  'True
+         WindowState     =   2
+         PrintFileLinesPerPage=   60
+         WindowShowGroupTree=   -1  'True
+         WindowShowSearchBtn=   -1  'True
+         WindowShowPrintSetupBtn=   -1  'True
+      End
+      Begin MSComctlLib.ImageList ImlOpcoes 
+         Left            =   30
+         Top             =   5370
+         _ExtentX        =   1005
+         _ExtentY        =   1005
+         BackColor       =   -2147483643
+         ImageWidth      =   16
+         ImageHeight     =   16
+         MaskColor       =   12632256
+         _Version        =   393216
+         BeginProperty Images {2C247F25-8591-11D1-B16A-00C0F0283628} 
+            NumListImages   =   10
+            BeginProperty ListImage1 {2C247F27-8591-11D1-B16A-00C0F0283628} 
+               Picture         =   "FrmContSpedTabDinamicaPres.frx":2BAC
+               Key             =   ""
+            EndProperty
+            BeginProperty ListImage2 {2C247F27-8591-11D1-B16A-00C0F0283628} 
+               Picture         =   "FrmContSpedTabDinamicaPres.frx":2EC8
+               Key             =   ""
+            EndProperty
+            BeginProperty ListImage3 {2C247F27-8591-11D1-B16A-00C0F0283628} 
+               Picture         =   "FrmContSpedTabDinamicaPres.frx":31E4
+               Key             =   ""
+            EndProperty
+            BeginProperty ListImage4 {2C247F27-8591-11D1-B16A-00C0F0283628} 
+               Picture         =   "FrmContSpedTabDinamicaPres.frx":3500
+               Key             =   ""
+            EndProperty
+            BeginProperty ListImage5 {2C247F27-8591-11D1-B16A-00C0F0283628} 
+               Picture         =   "FrmContSpedTabDinamicaPres.frx":3DDC
+               Key             =   ""
+            EndProperty
+            BeginProperty ListImage6 {2C247F27-8591-11D1-B16A-00C0F0283628} 
+               Picture         =   "FrmContSpedTabDinamicaPres.frx":40F8
+               Key             =   ""
+            EndProperty
+            BeginProperty ListImage7 {2C247F27-8591-11D1-B16A-00C0F0283628} 
+               Picture         =   "FrmContSpedTabDinamicaPres.frx":454C
+               Key             =   ""
+            EndProperty
+            BeginProperty ListImage8 {2C247F27-8591-11D1-B16A-00C0F0283628} 
+               Picture         =   "FrmContSpedTabDinamicaPres.frx":49A0
+               Key             =   ""
+            EndProperty
+            BeginProperty ListImage9 {2C247F27-8591-11D1-B16A-00C0F0283628} 
+               Picture         =   "FrmContSpedTabDinamicaPres.frx":4CBC
+               Key             =   ""
+            EndProperty
+            BeginProperty ListImage10 {2C247F27-8591-11D1-B16A-00C0F0283628} 
+               Picture         =   "FrmContSpedTabDinamicaPres.frx":4FD6
+               Key             =   ""
+            EndProperty
+         EndProperty
+      End
+      Begin Threed.SSCommand CmdOkEfetivar 
+         Height          =   540
+         Left            =   10680
+         TabIndex        =   29
+         ToolTipText     =   "Efetivar"
+         Top             =   4440
+         Width           =   540
+         _Version        =   65536
+         _ExtentX        =   953
+         _ExtentY        =   953
+         _StockProps     =   78
+         AutoSize        =   1
+         Picture         =   "FrmContSpedTabDinamicaPres.frx":58B0
+      End
+      Begin VB.Label LblOrdem 
+         AutoSize        =   -1  'True
+         Caption         =   "&Ordem :"
+         Height          =   210
+         Left            =   6600
+         TabIndex        =   11
+         Top             =   1680
+         Width           =   570
+      End
+      Begin VB.Label LblLinha_Ecf 
+         AutoSize        =   -1  'True
+         Caption         =   "&Linha_Ecf :"
+         Height          =   210
+         Left            =   6600
+         TabIndex        =   17
+         Top             =   2490
+         Width           =   810
+      End
+      Begin VB.Image Image1 
+         BorderStyle     =   1  'Fixed Single
+         Height          =   1605
+         Left            =   9500
+         Picture         =   "FrmContSpedTabDinamicaPres.frx":618A
+         Stretch         =   -1  'True
+         Top             =   930
+         Width           =   1635
+      End
+      Begin VB.Label LblCodigo 
+         AutoSize        =   -1  'True
+         Caption         =   "&Código :"
+         Height          =   210
+         Left            =   240
+         TabIndex        =   1
+         Top             =   630
+         Width           =   585
+      End
+      Begin VB.Label LblDescricao 
+         AutoSize        =   -1  'True
+         Caption         =   "&Descrição :"
+         Height          =   210
+         Left            =   240
+         TabIndex        =   3
+         Top             =   990
+         Width           =   825
+      End
+      Begin VB.Label LblDt_Ini 
+         AutoSize        =   -1  'True
+         Caption         =   "&Dt_Ini :"
+         Height          =   210
+         Left            =   240
+         TabIndex        =   5
+         Top             =   1350
+         Width           =   480
+      End
+      Begin VB.Label LblDt_Fim 
+         AutoSize        =   -1  'True
+         Caption         =   "&Dt_Fim :"
+         Height          =   210
+         Left            =   4980
+         TabIndex        =   7
+         Top             =   1350
+         Width           =   570
+      End
+      Begin VB.Label LblTipo 
+         AutoSize        =   -1  'True
+         Caption         =   "&Tipo :"
+         Height          =   210
+         Left            =   240
+         TabIndex        =   15
+         Top             =   2490
+         Width           =   390
+      End
+      Begin VB.Label LblFormato 
+         AutoSize        =   -1  'True
+         Caption         =   "&Formato :"
+         Height          =   210
+         Left            =   240
+         TabIndex        =   9
+         Top             =   1680
+         Width           =   675
+      End
+      Begin VB.Label LblFormula 
+         AutoSize        =   -1  'True
+         Caption         =   "&Formula :"
+         Height          =   210
+         Left            =   240
+         TabIndex        =   13
+         Top             =   2010
+         Width           =   660
+      End
+      Begin VB.Label LblNavegacao 
+         Alignment       =   2  'Center
+         BackColor       =   &H8000000D&
+         BeginProperty Font 
+            Name            =   "Arial"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         ForeColor       =   &H80000005&
+         Height          =   225
+         Left            =   150
+         TabIndex        =   30
+         Top             =   4770
+         Width           =   10500
+      End
+   End
+   Begin MSComctlLib.Toolbar TlbOpcoes 
+      Align           =   1  'Align Top
+      Height          =   360
+      Left            =   0
+      TabIndex        =   28
+      Top             =   0
+      Width           =   11475
+      _ExtentX        =   20241
+      _ExtentY        =   635
+      ButtonWidth     =   609
+      ButtonHeight    =   582
+      Appearance      =   1
+      Style           =   1
+      ImageList       =   "ImlOpcoes"
+      _Version        =   393216
+      BeginProperty Buttons {66833FE8-8583-11D1-B16A-00C0F0283628} 
+         NumButtons      =   12
+         BeginProperty Button1 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Key             =   "CmdIncluir"
+            Object.ToolTipText     =   "Incluir"
+            ImageIndex      =   1
+         EndProperty
+         BeginProperty Button2 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Key             =   "CmdExcluir"
+            Object.ToolTipText     =   "Excluir"
+            ImageIndex      =   2
+         EndProperty
+         BeginProperty Button3 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Key             =   "CmdAlterar"
+            Object.ToolTipText     =   "Alterar"
+            ImageIndex      =   3
+         EndProperty
+         BeginProperty Button4 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Key             =   "CmdVerificar"
+            Object.ToolTipText     =   "Verificar"
+            ImageIndex      =   4
+         EndProperty
+         BeginProperty Button5 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Key             =   "CmdConsultar"
+            Object.ToolTipText     =   "Consultar"
+            ImageIndex      =   5
+         EndProperty
+         BeginProperty Button6 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Key             =   "CmdGrid"
+            Object.ToolTipText     =   "Grid"
+            ImageIndex      =   6
+         EndProperty
+         BeginProperty Button7 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Key             =   "CmdListar"
+            Object.ToolTipText     =   "Listar"
+            ImageIndex      =   7
+         EndProperty
+         BeginProperty Button8 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Key             =   "CmdExcel"
+            Object.ToolTipText     =   "Importar Tabela Csv"
+            ImageIndex      =   10
+         EndProperty
+         BeginProperty Button9 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Style           =   3
+         EndProperty
+         BeginProperty Button10 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Key             =   "CmdSair"
+            Object.ToolTipText     =   "Sair"
+            ImageIndex      =   8
+         EndProperty
+         BeginProperty Button11 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Style           =   3
+         EndProperty
+         BeginProperty Button12 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Key             =   "CmdSobre"
+            Object.ToolTipText     =   "Informações Operacionais"
+            ImageIndex      =   9
+         EndProperty
+      EndProperty
+      BorderStyle     =   1
+   End
+End
+Attribute VB_Name = "FrmContSpedTabDinamicaPres"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Dim A As Integer
+Dim Opcao As String
+Dim TblContSpedTabDinamicaPres As Recordset
+Dim TblContSpedTabDinamicaPresAux As Recordset
+Dim Codigo As String
+Private Sub Form_Load()
+    Me.Height = 6885
+    Me.Width = 11595
+    Move (MDIForm1.Width - Width) / 2 - 100, (MDIForm1.Height - Height) / 2 - 850
+    Ativa_Botao
+End Sub
+Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    MDIForm1.StatusBar1.Panels(2).Picture = Me.Icon
+    MDIForm1.StatusBar1.Panels(1) = Me.Caption
+    MDIForm1.StatusBar1.Panels(1).Picture = MDIForm1.Image1.Picture
+End Sub
+Private Sub Frame1_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    MDIForm1.StatusBar1.Panels(2).Picture = Me.Icon
+    MDIForm1.StatusBar1.Panels(1) = Me.Caption
+    MDIForm1.StatusBar1.Panels(1).Picture = MDIForm1.Image1.Picture
+End Sub
+Private Sub Ativa_Botao()
+    '****************************************************************************************************************************
+    '                    HELP
+    '****************************************************************************************************************************
+    Arq = "F:\Integrado\Help\" + Mid(Me.Name, 4) + ".Pdf"
+    If Not (ArquivExiste(Arq)) Then
+        On Error GoTo ExitBoton
+        For A = 1 To 30
+            Txt = TlbOpcoes.Buttons(A).Caption
+        Next A
+ExitBoton:
+        On Error GoTo 0
+        TlbOpcoes.Buttons(A - 2).Visible = False
+        TlbOpcoes.Buttons(A - 1).Visible = False
+    End If
+    '****************************************************************************************************************************
+    Opcao = ""
+    MensStatusBar ""
+    CmdAtualizar.Visible = False
+    TlbOpcoes.Buttons(1).Enabled = True
+    TlbOpcoes.Buttons(2).Enabled = True
+    TlbOpcoes.Buttons(3).Enabled = True
+    TlbOpcoes.Buttons(4).Enabled = True
+    TlbOpcoes.Buttons(5).Enabled = True
+    TlbOpcoes.Buttons(6).Enabled = True
+    TlbOpcoes.Buttons(7).Enabled = True
+    TlbOpcoes.Buttons(8).Enabled = True
+    TlbOpcoes.Buttons(10).Enabled = True
+    Gravar.Caption = ""
+    Gravar.Visible = True
+    Gravar.Enabled = False
+    Gravar.Enabled = False
+    Primeiro.Visible = False
+    Anterior.Visible = False
+    Proximo.Visible = False
+    Ultimo.Visible = False
+    Navega.Visible = False
+    OptCodigo.Visible = False
+    OptDescricao.Visible = False
+    OptCodigo.Value = False
+    OptDescricao.Value = False
+    Limpa_Campos
+    Desativa_Campos
+End Sub
+Private Sub Desativa_Botao()
+    TlbOpcoes.Buttons(1).Enabled = False
+    TlbOpcoes.Buttons(2).Enabled = False
+    TlbOpcoes.Buttons(3).Enabled = False
+    TlbOpcoes.Buttons(4).Enabled = False
+    TlbOpcoes.Buttons(5).Enabled = False
+    TlbOpcoes.Buttons(6).Enabled = False
+    TlbOpcoes.Buttons(7).Enabled = False
+    TlbOpcoes.Buttons(8).Enabled = False
+    TlbOpcoes.Buttons(10).Enabled = False
+    Ativa_Campos
+    Limpa_Campos
+End Sub
+Private Sub Ativa_Campos()
+    TxtCodigo.Enabled = True
+    TxtDescricao.Enabled = True
+    TxtDt_Ini.Enabled = True
+    TxtDt_Fim.Enabled = True
+    TxtFormato.Enabled = True
+    TxtFormula.Enabled = True
+    TxtTipo.Enabled = True
+    TxtOrdem.Enabled = True
+    TxtLinha_Ecf.Enabled = True
+End Sub
+Private Sub Desativa_Campos()
+    TxtCodigo.Enabled = False
+    TxtDescricao.Enabled = False
+    TxtDt_Ini.Enabled = False
+    TxtDt_Fim.Enabled = False
+    TxtFormato.Enabled = False
+    TxtFormula.Enabled = False
+    TxtTipo.Enabled = False
+    TxtOrdem.Enabled = False
+    TxtLinha_Ecf.Enabled = False
+End Sub
+Private Sub Ler_Tabela()
+    If TblContSpedTabDinamicaPres.EOF Or TblContSpedTabDinamicaPres.BOF Then Exit Sub
+    Limpa_Campos
+    SQL = "SELECT * FROM ContSpedTabDinamicaPres WHERE Codigo = " + MSqlStr(TblContSpedTabDinamicaPres("Codigo"))
+    Set TblContSpedTabDinamicaPresAux = AbreTabela.SqlSELECT(SQL)
+    If Not (IsNull(TblContSpedTabDinamicaPresAux("Codigo"))) Then TxtCodigo = Trim(TblContSpedTabDinamicaPresAux("Codigo")) Else TxtCodigo = ""
+    If Not (IsNull(TblContSpedTabDinamicaPresAux("Descricao"))) Then TxtDescricao = Trim(TblContSpedTabDinamicaPresAux("Descricao")) Else TxtDescricao = ""
+    If Not (IsNull(TblContSpedTabDinamicaPresAux("Dt_Ini"))) Then TxtDt_Ini = Trim(TblContSpedTabDinamicaPresAux("Dt_Ini")) Else TxtDt_Ini = ""
+    If Not (IsNull(TblContSpedTabDinamicaPresAux("Dt_Fim"))) Then TxtDt_Fim = Trim(TblContSpedTabDinamicaPresAux("Dt_Fim")) Else TxtDt_Fim = ""
+    If Not (IsNull(TblContSpedTabDinamicaPresAux("Formato"))) Then TxtFormato = Trim(TblContSpedTabDinamicaPresAux("Formato")) Else TxtFormato = ""
+    If Not (IsNull(TblContSpedTabDinamicaPresAux("Formula"))) Then TxtFormula = Trim(TblContSpedTabDinamicaPresAux("Formula")) Else TxtFormula = ""
+    If Not (IsNull(TblContSpedTabDinamicaPresAux("Tipo"))) Then TxtTipo = Trim(TblContSpedTabDinamicaPresAux("Tipo")) Else TxtTipo = ""
+    If Not (IsNull(TblContSpedTabDinamicaPresAux("Ordem"))) Then TxtOrdem = Trim(TblContSpedTabDinamicaPresAux("Ordem")) Else TxtOrdem = ""
+    If Not (IsNull(TblContSpedTabDinamicaPresAux("Linha_Ecf"))) Then TxtLinha_Ecf = Trim(TblContSpedTabDinamicaPresAux("Linha_Ecf")) Else TxtLinha_Ecf = ""
+    Codigo = TxtCodigo
+    DispLblNavegacao
+End Sub
+Private Sub DispLblNavegacao()
+    If TxtCodigo <> "" Then
+        LblNavegacao = TxtCodigo + " " + TxtDescricao
+        LblNavegacao.Visible = True
+    End If
+End Sub
+Private Sub CmdOkEfetivar_Click()
+    If TxtCodigo = "" Then Exit Sub
+    Botao_Gravar
+    ' If Opcao = "I" Or Opcao = "A" Then
+    '    Gravar_Tabela
+    ' End If
+    'If Opcao = "I" Then
+    '    Opcao = "A"
+    '    Gravar.Caption = "&Alterar"
+    'End If
+End Sub
+Private Sub Gravar_Tabela()
+    '****************************************************************************************************************************
+    Arquivo.BeginTrans
+    '****************************************************************************************************************************
+    Dim Cpo(99) As String
+    Dim CpoDad As String
+    Dim CpoMas(99) As String
+    Dim CpoTxt(99) As String
+    Dim CpoOk As Boolean
+    NCpo = 0
+    NCpo = NCpo + 1: Cpo(NCpo) = "Codigo": CpoTxt(NCpo) = TxtCodigo: CpoMas(NCpo) = "A10"
+    NCpo = NCpo + 1: Cpo(NCpo) = "Descricao": CpoTxt(NCpo) = TxtDescricao: CpoMas(NCpo) = "A150"
+    NCpo = NCpo + 1: Cpo(NCpo) = "Dt_Ini": CpoTxt(NCpo) = TxtDt_Ini: CpoMas(NCpo) = "##/##/####"
+    NCpo = NCpo + 1: Cpo(NCpo) = "Dt_Fim": CpoTxt(NCpo) = TxtDt_Fim: CpoMas(NCpo) = "##/##/####"
+    NCpo = NCpo + 1: Cpo(NCpo) = "Formato": CpoTxt(NCpo) = TxtFormato: CpoMas(NCpo) = "##"
+    NCpo = NCpo + 1: Cpo(NCpo) = "Formula": CpoTxt(NCpo) = TxtFormula: CpoMas(NCpo) = "A255"
+    NCpo = NCpo + 1: Cpo(NCpo) = "Tipo": CpoTxt(NCpo) = TxtTipo: CpoMas(NCpo) = "A3"
+    NCpo = NCpo + 1: Cpo(NCpo) = "Ordem": CpoTxt(NCpo) = TxtOrdem: CpoMas(NCpo) = "99#"
+    NCpo = NCpo + 1: Cpo(NCpo) = "Linha_Ecf": CpoTxt(NCpo) = TxtLinha_Ecf: CpoMas(NCpo) = "99#"
+    If Opcao = "E" Then
+        Screen.MousePointer = vbHourglass
+        SQL = "DELETE ContSpedTabDinamicaPres WHERE Codigo = " + MSqlStr(TxtCodigo)
+        On Error GoTo Integridade
+        AbreTabela.SqlSELECT (SQL)
+        Screen.MousePointer = 0
+        GoTo ExitSub
+    End If
+    If Opcao = "I" Then
+        Screen.MousePointer = vbHourglass
+        SQL = "INSERT INTO ContSpedTabDinamicaPres(" + Chr(13)
+        CpoOk = False
+        For A = 1 To NCpo
+            If Trim(CpoTxt(A)) <> "" Then
+                If CpoOk = True Then SQL = SQL + " , " + Chr(13)
+                CpoOk = True
+                SQL = SQL + Cpo(A)
+            End If
+        Next A
+        SQL = SQL + " )" + Chr(13)
+        SQL = SQL + "VALUES( " + Chr(13)
+        CpoOk = False
+        For A = 1 To NCpo
+            If Trim(CpoTxt(A)) <> "" Then
+                If CpoOk = True Then SQL = SQL + " , " + Chr(13)
+                CpoOk = True
+                If Not (Left(CpoMas(A), 1) = "A" Or CpoMas(A) = "##/##/####") Then
+                    SQL = SQL + MSqlStr(MFormat(CpoTxt(A), CpoMas(A)))
+                End If
+                If Left(CpoMas(A), 1) = "A" Then
+                    SQL = SQL + MSqlStr(Left(CpoTxt(A), Val(Mid(CpoMas(A), 2))))
+                End If
+                If CpoMas(A) = "##/##/####" Then
+                    SQL = SQL + MSqlDat(MFormatDH(CpoTxt(A), CpoMas(A), False))
+                End If
+            End If
+        Next A
+        SQL = SQL + " )" + Chr(13)
+        AbreTabela.SqlSELECT (SQL)
+        Screen.MousePointer = 0
+        GoTo ExitSub
+    End If
+    If Opcao <> "I" Then
+        Screen.MousePointer = vbHourglass
+        SQL = "UPDATE ContSpedTabDinamicaPres SET " + Chr(13)
+        For A = 1 To NCpo
+            If Trim(CpoTxt(A)) <> "" Then
+                If Not (Left(CpoMas(A), 1) = "A" Or CpoMas(A) = "##/##/####") Then
+                    CpoDad = MSqlStr(MFormat(CpoTxt(A), CpoMas(A)))
+                End If
+                If Left(CpoMas(A), 1) = "A" Then
+                    CpoDad = MSqlStr(Trim(Left(CpoTxt(A), Val(Mid(CpoMas(A), 2)))))
+                End If
+                If CpoMas(A) = "##/##/####" Then
+                    CpoDad = MSqlDat(MFormatDH(CpoTxt(A), CpoMas(A), False))
+                End If
+                If A <> NCpo Then
+                    SQL = SQL + Cpo(A) + " = " + CpoDad + " ," + Chr(13)
+                Else
+                    SQL = SQL + Cpo(A) + " = " + CpoDad
+                End If
+            Else
+                If A <> NCpo Then
+                    SQL = SQL + Cpo(A) + " = NULL , " + Chr(13)
+                Else
+                    SQL = SQL + Cpo(A) + " = NULL"
+                End If
+            End If
+        Next A
+        SQL = SQL + Chr(13) + "WHERE Codigo = " + MSqlStr(Codigo)
+        AbreTabela.SqlSELECT (SQL)
+        Screen.MousePointer = 0
+    End If
+    GoTo ExitSub
+Integridade:
+    If Left(Err.Description, 9) = "ORA-02292" Then
+        MsErr = UCase(CStr(Mid(Err.Description, 11)))
+        Ms = Mid(MsErr, InStr(MsErr, "("))
+        MsgBox Ms, vbCritical, "Atenção!"
+        Screen.MousePointer = 0
+        Exit Sub
+    End If
+    On Error GoTo 0
+ExitSub:
+    '****************************************************************************************************************************
+    Arquivo.CommitTrans
+    '****************************************************************************************************************************
+End Sub
+Private Sub Limpa_Campos()
+    If TxtCodigo = "" Then Exit Sub
+    FocoPoint = False
+    TxtCodigo = ""
+    TxtDescricao = ""
+    TxtDt_Ini = ""
+    TxtDt_Fim = ""
+    TxtFormato = ""
+    TxtFormula = ""
+    TxtTipo = ""
+    TxtOrdem = ""
+    TxtLinha_Ecf = ""
+    LblNavegacao.Visible = False
+    LblNavegacao.Caption = ""
+    FocoPoint = False
+    TxtCodigo.BackColor = &H80000005
+End Sub
+Private Sub Botao_Gravar()
+        '************************************************************************************************************************
+        'If TxtCodigo  = "" Then TxtCodigo.SetFocus : Exit Sub
+        'If TxtDescricao  = "" Then TxtDescricao.SetFocus : Exit Sub
+        'If TxtDt_Ini  = "" Then TxtDt_Ini.SetFocus : Exit Sub
+        'If TxtDt_Fim  = "" Then TxtDt_Fim.SetFocus : Exit Sub
+        'If TxtFormato  = "" Then TxtFormato.SetFocus : Exit Sub
+        'If TxtFormula  = "" Then TxtFormula.SetFocus : Exit Sub
+        'If TxtTipo  = "" Then TxtTipo.SetFocus : Exit Sub
+        'If TxtOrdem  = "" Then TxtOrdem.SetFocus : Exit Sub
+        'If TxtLinha_Ecf  = "" Then TxtLinha_Ecf.SetFocus : Exit Sub
+        '************************************************************************************************************************
+        If Opcao <> "C" Then
+            Gravar.Enabled = True
+            Gravar.SetFocus
+        End If
+End Sub
+Private Sub TlbOpcoes_ButtonClick(ByVal Button As MSComctlLib.Button)
+    '****************************************************************************************************************************
+    CmdOkEfetivar.Visible = False
+    '****************************************************************************************************************************
+    If Button.Key = "CmdIncluir" Then
+        Opcao = "I"
+        Desativa_Botao
+        Gravar.Caption = "&Incluir"
+        Gravar.Enabled = False
+        '************************************************************************************************************************
+        CmdOkEfetivar.Visible = True
+        '************************************************************************************************************************
+        DoEvents
+        TxtCodigo.SetFocus
+        Exit Sub
+    End If
+    If Button.Key = "CmdExcluir" Then
+        Opcao = "E"
+        Desativa_Botao
+        Gravar.Caption = "&Excluir"
+        Gravar.Enabled = False
+        DoEvents
+        TxtCodigo.SetFocus
+        Exit Sub
+    End If
+    If Button.Key = "CmdAlterar" Then
+        Opcao = "A"
+        Desativa_Botao
+        Gravar.Caption = "&Alterar"
+        Gravar.Enabled = False
+        '************************************************************************************************************************
+        CmdOkEfetivar.Visible = True
+        '************************************************************************************************************************
+        DoEvents
+        TxtCodigo.SetFocus
+        Exit Sub
+    End If
+    If Button.Key = "CmdVerificar" Then
+        Opcao = "V"
+        Desativa_Botao
+        Gravar.Caption = "&Ok"
+        Gravar.Enabled = False
+        DoEvents
+        TxtCodigo.SetFocus
+        Exit Sub
+    End If
+    If Button.Key = "CmdConsultar" Then
+        CmdAtualizar.Visible = True
+        Opcao = "C"
+        Desativa_Botao
+        Gravar.Visible = False
+        Primeiro.Visible = True
+        Anterior.Visible = True
+        Proximo.Visible = True
+        Ultimo.Visible = True
+        OptCodigo.Visible = True
+        OptDescricao.Visible = True
+        Navega.Visible = True
+        DoEvents
+        OptCodigo.SetFocus
+        Exit Sub
+    End If
+    If Button.Key = "CmdListar" Then
+        Screen.MousePointer = vbHourglass
+        Imprimir.Connect = ";UID=" + UsuarioOracle + ";pwd=" + SenhaOracle
+        Imprimir.ReportFileName = CaminhoRelatorio + "ContSpedTabDinamicaPres.Rpt"
+        If Not (ArquivExiste(Imprimir.ReportFileName)) Then Screen.MousePointer = 0: Me.Hide: MsgBox "NÃO EXISTE O RELATÓRIO" + Chr(13) + Chr(13) + UCase(Imprimir.ReportFileName), vbExclamation, "Atenção !!!": Me.Show: Exit Sub
+        Imprimir.WindowTitle = "Relatório de Cadastro de ContSpedTabDinamicaPres"
+        Imprimir.Action = 1
+        Screen.MousePointer = 0
+        Exit Sub
+    End If
+    If Button.Key = "CmdExcel" Then
+       ImportarCsv
+    End If
+    If Button.Key = "CmdGrid" Then
+        FrmGridContSpedTabDinamicaPres.Show
+    End If
+    If Button.Key = "CmdSair" Then
+        Unload Me
+        Exit Sub
+    End If
+    If Button.Key = "CmdSobre" Then
+        HelpPdf = "F:\Integrado\Help\" + Mid(Me.Name, 4) + ".Pdf"
+        ViewPdf (HelpPdf)
+        Exit Sub
+    End If
+End Sub
+Private Sub CmdAtualizar_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    FocoPoint = True
+End Sub
+Private Sub CmdAtualizar_Click()
+    Msg = MsgBox("Deseja validar suas alterações feitas nesta consulta ???", vbQuestion + vbYesNo, "Atenção!")
+    If Msg = vbYes Then
+        If Codigo <> TxtCodigo Then
+            SQL = "SELECT Codigo FROM ContSpedTabDinamicaPres WHERE Codigo = " + MSqlStr(TxtCodigo)
+            Set TblContSpedTabDinamicaPres = AbreTabela.SqlSELECT(SQL)
+            If Not (TblContSpedTabDinamicaPres.EOF) Then
+                MsgBox "Já Cadastrado", vbInformation, "Atenção"
+                TxtCodigo.SetFocus
+                Exit Sub
+            End If
+            Msg = MsgBox("Será feita a alteração em uma CHAVE PRIMÁRIA que" + Chr(13) + "PODERÁ INTERFERIR nos RELACIONAMENTOS do Sistema ..." + Chr(13) + Chr(13) + "Deseja validar mesmo assim  ???", vbQuestion + vbYesNo + vbDefaultButton2, "Atenção!")
+            If Msg = vbNo Then
+                Proximo.SetFocus
+                Exit Sub
+            End If
+        End If
+        Gravar_Tabela
+    End If
+    'OptCodigo_Click
+    'Proximo.SetFocus
+    Exit Sub
+End Sub
+Private Sub Gravar_Click()
+    If Opcao = "V" Then
+        Limpa_Campos
+        GoTo 10
+    End If
+    Gravar_Tabela
+    '****************************************************************************************************************************
+    'Desmarcar para Manter os Dados na Inclusão
+    'If Opcao <> "I" Then
+    Limpa_Campos
+    'End If
+    '****************************************************************************************************************************
+10
+    Gravar.Enabled = False
+    TxtCodigo.SetFocus
+End Sub
+Private Sub Gravar_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        If Opcao <> "I" Then
+            Limpa_Campos
+        End If
+        Ativa_Botao
+        Exit Sub
+    End If
+End Sub
+Private Sub Primeiro_Click()
+    TblContSpedTabDinamicaPres.MoveFirst
+    Ler_Tabela
+    Navega.Value = 0
+End Sub
+Private Sub Primeiro_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+End Sub
+Private Sub Anterior_Click()
+    If TblContSpedTabDinamicaPres.BOF Then Exit Sub
+    TblContSpedTabDinamicaPres.MovePrevious
+    If TblContSpedTabDinamicaPres.BOF Then Exit Sub
+    Ler_Tabela
+    NavegaPosicao -1
+End Sub
+Private Sub Anterior_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+End Sub
+Private Sub Proximo_Click()
+    If TblContSpedTabDinamicaPres.EOF Then Exit Sub
+    TblContSpedTabDinamicaPres.MoveNext
+    If TblContSpedTabDinamicaPres.EOF Then Exit Sub
+    Ler_Tabela
+    NavegaPosicao 1
+End Sub
+Private Sub Proximo_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+End Sub
+Private Sub Ultimo_Click()
+    On Error Resume Next
+    TblContSpedTabDinamicaPres.MoveLast
+    Ler_Tabela
+    Navega.Value = Navega.Max
+End Sub
+Private Sub Ultimo_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+End Sub
+Private Sub NavegaPosicao(Optional Valor As Integer = 0)
+    On Error Resume Next
+    If Navega.Value + Valor >= 0 Or Navega.Value + Valor <= Navega.Max Then
+        Navega.SelStart = Navega.Value + Valor
+    End If
+    On Error Resume Next
+    Navega.SelStart = TblContSpedTabDinamicaPres.AbsolutePosition
+End Sub
+Private Sub Navega_Change()
+    NavegaPosicao
+End Sub
+Private Sub Navega_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+End Sub
+Private Sub Navega_Scroll()
+    TblContSpedTabDinamicaPres.MoveFirst
+    TblContSpedTabDinamicaPres.Move CLng(Navega.SelStart) - 1
+    Ler_Tabela
+End Sub
+Private Sub OptCodigo_Click()
+    Screen.MousePointer = vbHourglass
+    Limpa_Campos
+    On Error Resume Next
+    Navega.Min = 0
+    SQL = "SELECT Count(*) FROM ContSpedTabDinamicaPres"
+    Set TblCons = AbreTabela.SqlSELECT(SQL)
+    If Not IsNull(TblCons(0)) Then
+        Navega.Max = TblCons(0)
+    Else
+        Navega.Max = 1
+    End If
+    Set TblCons = Nothing
+    '****************************************************************************************************************************
+    SQL = "SELECT Codigo FROM ContSpedTabDinamicaPres"
+    SQL = SQL + " ORDER BY Codigo"
+    Set TblContSpedTabDinamicaPres = AbreTabela.SqlSELECT(SQL)
+    TblContSpedTabDinamicaPres.MoveFirst
+    Screen.MousePointer = 0
+    Ler_Tabela
+    Navega.Value = 0
+    Proximo.SetFocus
+End Sub
+Private Sub OptCodigo_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+End Sub
+Private Sub OptDescricao_Click()
+    Screen.MousePointer = vbHourglass
+    Limpa_Campos
+    On Error Resume Next
+    Navega.Min = 0
+    SQL = "SELECT Count(*) FROM ContSpedTabDinamicaPres"
+    Set TblCons = AbreTabela.SqlSELECT(SQL)
+    If Not IsNull(TblCons(0)) Then
+        Navega.Max = TblCons(0)
+    Else
+        Navega.Max = 1
+    End If
+    Set TblCons = Nothing
+    '****************************************************************************************************************************
+    SQL = "SELECT Codigo FROM ContSpedTabDinamicaPres"
+    SQL = SQL + " ORDER BY Descricao"
+    Set TblContSpedTabDinamicaPres = AbreTabela.SqlSELECT(SQL)
+    TblContSpedTabDinamicaPres.MoveFirst
+    Screen.MousePointer = 0
+    Ler_Tabela
+    Navega.Value = 0
+    Proximo.SetFocus
+End Sub
+Private Sub OptDescricao_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+End Sub
+Private Sub TxtCodigo_DblClick()
+    If Opcao = "E" Or Opcao = "A" Or Opcao = "V" Then
+        SQL = " SELECT MAX(Codigo)" + Chr(13)
+        SQL = SQL + "  FROM ContSpedTabDinamicaPres"
+        Set TblCons = AbreTabela.SqlSELECT(SQL)
+        If Not (TblCons.EOF) Then
+            TxtCodigo = MNull(TblCons(0))
+        End If
+        Set TblCons = Nothing
+        TxtCodigo.SelStart = 0
+        TxtCodigo.SelLength = Len(TxtCodigo)
+        TxtCodigo.BackColor = &H80000016
+    End If
+End Sub
+Private Sub TxtCodigo_GotFocus()
+    If Opcao = "" Then Exit Sub
+    MensStatusBar "[F1]-Grid"
+    TxtCodigo.SelStart = 0
+    TxtCodigo.SelLength = Len(TxtCodigo)
+    TxtCodigo.BackColor = &H80000016
+End Sub
+Private Sub TxtCodigo_KeyDown(KeyCode As Integer, Shift As Integer)
+    If KeyCode = vbKeyF1 Or KeyCode = vbKeyF9 Then
+        TxtCodigo = ""
+        FocoPoint = True
+        FGrid = True
+        Set Foco = Me.TxtCodigo
+        FrmGridContSpedTabDinamicaPres.Show
+    End If
+    If KeyCode = vbKeyUp Then Sendkeys "+{TAB}"
+    If KeyCode = vbKeyDown Then Sendkeys "{TAB}"
+End Sub
+Private Sub TxtCodigo_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+    KeyAscii = Asc(UCase(Chr(KeyAscii)))
+    If KeyAscii = 8 Then Exit Sub
+    If KeyAscii = 13 Then
+        KeyAscii = 0
+        If TxtCodigo = "" Then
+            Limpa_Campos
+            Ativa_Botao
+            Exit Sub
+        End If
+        Sendkeys "{TAB}"
+        Exit Sub
+    End If
+    If KeyAscii = Asc(",") Then KeyAscii = Asc("."): Exit Sub
+    If KeyAscii = Asc(".") Then Exit Sub
+    If KeyAscii < Asc("0") Or KeyAscii > Asc("9") Then KeyAscii = 0: Exit Sub
+End Sub
+Private Sub TxtCodigo_LostFocus()
+    TxtCodigo.BackColor = &H80000005
+    MensStatusBar ""
+    If Opcao = "C" Then
+        Exit Sub
+    End If
+    If TxtCodigo = "" Then Exit Sub
+    DispLblNavegacao
+    SQL = "SELECT Codigo FROM ContSpedTabDinamicaPres WHERE Codigo = " + MSqlStr(TxtCodigo)
+    Set TblContSpedTabDinamicaPres = AbreTabela.SqlSELECT(SQL)
+    If Not (TblContSpedTabDinamicaPres.EOF) Then
+        If Opcao = "I" Then
+            Ler_Tabela
+            MsgBox "Já Cadastrado", vbInformation, "Atenção"
+            Limpa_Campos
+            TxtCodigo.SetFocus
+            Exit Sub
+        End If
+        If Opcao = "V" Then
+            Ler_Tabela
+            Gravar.Enabled = True
+            Gravar.SetFocus
+            Exit Sub
+        End If
+        If Opcao = "A" Then Ler_Tabela: Exit Sub
+        If Opcao = "E" Then Ler_Tabela: Gravar.Enabled = True: Gravar.SetFocus: Exit Sub
+        If Opcao = "C" Then Ler_Tabela: Proximo.SetFocus: Exit Sub
+    Else
+        If Opcao = "A" Or Opcao = "E" Or Opcao = "V" Then
+            MsgBox "Não Cadastrado", vbInformation, "Atenção"
+            TxtCodigo.SetFocus
+            Exit Sub
+        End If
+    End If
+End Sub
+Private Sub TxtDescricao_GotFocus()
+    TxtDescricao.SelStart = 0
+    TxtDescricao.SelLength = Len(TxtDescricao)
+    TxtDescricao.BackColor = &H80000016
+End Sub
+Private Sub TxtDescricao_KeyDown(KeyCode As Integer, Shift As Integer)
+    If KeyCode = vbKeyUp Then Sendkeys "+{TAB}"
+    If KeyCode = vbKeyDown Then Sendkeys "{TAB}"
+End Sub
+Private Sub TxtDescricao_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+    KeyAscii = Asc(UCase(Chr(KeyAscii)))
+    If KeyAscii = 8 Then Exit Sub
+    If KeyAscii = 13 Then
+        KeyAscii = 0
+        Sendkeys "{TAB}"
+        Exit Sub
+    End If
+    If KeyAscii = Asc("'") Then KeyAscii = 0: Exit Sub
+End Sub
+Private Sub TxtDescricao_LostFocus()
+    TxtDescricao.BackColor = &H80000005
+End Sub
+Private Sub TxtDt_Ini_GotFocus()
+    If TxtCodigo <> "" And (TxtDt_Ini = "" Or Val(TxtDt_Ini) = 0) Then
+        TxtDt_Ini = CStr(TblWorkEmp("Data"))
+    End If
+    TxtDt_Ini.SelStart = 0
+    TxtDt_Ini.SelLength = Len(TxtDt_Ini)
+    TxtDt_Ini.BackColor = &H80000016
+End Sub
+Private Sub TxtDt_Ini_KeyDown(KeyCode As Integer, Shift As Integer)
+    If KeyCode = vbKeyUp Then Sendkeys "+{TAB}"
+    If KeyCode = vbKeyDown Then Sendkeys "{TAB}"
+End Sub
+Private Sub TxtDt_Ini_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+    KeyAscii = Asc(UCase(Chr(KeyAscii)))
+    If KeyAscii = Asc(".") Then KeyAscii = Asc(","): Exit Sub
+    If KeyAscii = Asc("/") Or KeyAscii = Asc("/") Then Exit Sub
+    If KeyAscii = 8 Then Exit Sub
+    If KeyAscii = 13 Then
+        KeyAscii = 0
+        Sendkeys "{TAB}"
+        Exit Sub
+    End If
+    If KeyAscii < Asc("0") Or KeyAscii > Asc("9") Then KeyAscii = 0: Exit Sub
+End Sub
+Private Sub TxtDt_Ini_LostFocus()
+    TxtDt_Ini.BackColor = &H80000005
+    If Len(TxtDt_Ini) <> 0 Then
+        Set Foco = Me.TxtDt_Ini
+        TxtDt_Ini = MFormat(TxtDt_Ini, "##/##/####")
+    End If
+End Sub
+Private Sub TxtDt_Fim_GotFocus()
+    If TxtCodigo <> "" And (TxtDt_Fim = "" Or Val(TxtDt_Fim) = 0) Then
+       TxtDt_Fim = "31/12/2099"
+    End If
+    TxtDt_Fim.SelStart = 0
+    TxtDt_Fim.SelLength = Len(TxtDt_Fim)
+    TxtDt_Fim.BackColor = &H80000016
+End Sub
+Private Sub TxtDt_Fim_KeyDown(KeyCode As Integer, Shift As Integer)
+    If KeyCode = vbKeyUp Then Sendkeys "+{TAB}"
+    If KeyCode = vbKeyDown Then Sendkeys "{TAB}"
+End Sub
+Private Sub TxtDt_Fim_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+    KeyAscii = Asc(UCase(Chr(KeyAscii)))
+    If KeyAscii = Asc(".") Then KeyAscii = Asc(","): Exit Sub
+    If KeyAscii = Asc("/") Or KeyAscii = Asc("/") Then Exit Sub
+    If KeyAscii = 8 Then Exit Sub
+    If KeyAscii = 13 Then
+        KeyAscii = 0
+        Sendkeys "{TAB}"
+        Exit Sub
+    End If
+    If KeyAscii < Asc("0") Or KeyAscii > Asc("9") Then KeyAscii = 0: Exit Sub
+End Sub
+Private Sub TxtDt_Fim_LostFocus()
+    TxtDt_Fim.BackColor = &H80000005
+    If Len(TxtDt_Fim) <> 0 Then
+        Set Foco = Me.TxtDt_Fim
+        TxtDt_Fim = MFormat(TxtDt_Fim, "##/##/####")
+    End If
+End Sub
+Private Sub TxtFormato_GotFocus()
+    TxtFormato.SelStart = 0
+    TxtFormato.SelLength = Len(TxtFormato)
+    TxtFormato.BackColor = &H80000016
+End Sub
+Private Sub TxtFormato_KeyDown(KeyCode As Integer, Shift As Integer)
+    If KeyCode = vbKeyUp Then Sendkeys "+{TAB}"
+    If KeyCode = vbKeyDown Then Sendkeys "{TAB}"
+End Sub
+Private Sub TxtFormato_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+    KeyAscii = Asc(UCase(Chr(KeyAscii)))
+    If KeyAscii = 8 Then Exit Sub
+    If KeyAscii = 13 Then
+        KeyAscii = 0
+        Sendkeys "{TAB}"
+        Exit Sub
+    End If
+    If KeyAscii < Asc("0") Or KeyAscii > Asc("9") Then KeyAscii = 0: Exit Sub
+End Sub
+Private Sub TxtFormato_LostFocus()
+    TxtFormato.BackColor = &H80000005
+    If Len(TxtFormato) <> 0 Then
+        TxtFormato = MFormat(TxtFormato, "##")
+    End If
+End Sub
+Private Sub TxtFormula_GotFocus()
+    TxtFormula.SelStart = 0
+    TxtFormula.SelLength = Len(TxtFormula)
+    TxtFormula.BackColor = &H80000016
+End Sub
+Private Sub TxtFormula_KeyDown(KeyCode As Integer, Shift As Integer)
+    If KeyCode = vbKeyUp Then Sendkeys "+{TAB}"
+    If KeyCode = vbKeyDown Then Sendkeys "{TAB}"
+End Sub
+Private Sub TxtFormula_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+    KeyAscii = Asc(UCase(Chr(KeyAscii)))
+    If KeyAscii = 8 Then Exit Sub
+    If KeyAscii = 13 Then
+        KeyAscii = 0
+        Sendkeys "{TAB}"
+        Exit Sub
+    End If
+    If KeyAscii = Asc("'") Then KeyAscii = 0: Exit Sub
+End Sub
+Private Sub TxtFormula_LostFocus()
+    TxtFormula.BackColor = &H80000005
+End Sub
+Private Sub TxtTipo_GotFocus()
+    TxtTipo.SelStart = 0
+    TxtTipo.SelLength = Len(TxtTipo)
+    TxtTipo.BackColor = &H80000016
+End Sub
+Private Sub TxtTipo_KeyDown(KeyCode As Integer, Shift As Integer)
+    If KeyCode = vbKeyUp Then Sendkeys "+{TAB}"
+    If KeyCode = vbKeyDown Then Sendkeys "{TAB}"
+End Sub
+Private Sub TxtTipo_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+    KeyAscii = Asc(UCase(Chr(KeyAscii)))
+    If KeyAscii = 8 Then Exit Sub
+    If KeyAscii = 13 Then
+        KeyAscii = 0
+        Sendkeys "{TAB}"
+        Exit Sub
+    End If
+   'If KeyAscii < Asc("0") Or KeyAscii > Asc("9") Then KeyAscii = 0: Exit Sub
+End Sub
+Private Sub TxtTipo_LostFocus()
+    TxtTipo.BackColor = &H80000005
+End Sub
+Private Sub TxtOrdem_GotFocus()
+    TxtOrdem.SelStart = 0
+    TxtOrdem.SelLength = Len(TxtOrdem)
+    TxtOrdem.BackColor = &H80000016
+End Sub
+Private Sub TxtOrdem_KeyDown(KeyCode As Integer, Shift As Integer)
+    If KeyCode = vbKeyUp Then Sendkeys "+{TAB}"
+    If KeyCode = vbKeyDown Then Sendkeys "{TAB}"
+End Sub
+Private Sub TxtOrdem_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+    KeyAscii = Asc(UCase(Chr(KeyAscii)))
+    If KeyAscii = 8 Then Exit Sub
+    If KeyAscii = 13 Then
+        KeyAscii = 0
+        Sendkeys "{TAB}"
+        Exit Sub
+    End If
+    If KeyAscii < Asc("0") Or KeyAscii > Asc("9") Then KeyAscii = 0: Exit Sub
+End Sub
+Private Sub TxtOrdem_LostFocus()
+    TxtOrdem.BackColor = &H80000005
+    If TxtOrdem <> "" Then
+       TxtOrdem = PFormat(TxtOrdem, "99#")
+    End If
+End Sub
+Private Sub TxtLinha_Ecf_GotFocus()
+    TxtLinha_Ecf.SelStart = 0
+    TxtLinha_Ecf.SelLength = Len(TxtLinha_Ecf)
+    TxtLinha_Ecf.BackColor = &H80000016
+End Sub
+Private Sub TxtLinha_Ecf_KeyDown(KeyCode As Integer, Shift As Integer)
+    If KeyCode = vbKeyUp Then Sendkeys "+{TAB}"
+    If KeyCode = vbKeyDown Then Sendkeys "{TAB}"
+End Sub
+Private Sub TxtLinha_Ecf_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+    KeyAscii = Asc(UCase(Chr(KeyAscii)))
+    If KeyAscii = 8 Then Exit Sub
+    If KeyAscii = 13 Then
+        KeyAscii = 0
+        Sendkeys "{TAB}"
+        Exit Sub
+    End If
+   If KeyAscii < Asc("0") Or KeyAscii > Asc("9") Then KeyAscii = 0: Exit Sub
+End Sub
+Private Sub TxtLinha_Ecf_LostFocus()
+    TxtLinha_Ecf.BackColor = &H80000005
+    If TxtLinha_Ecf <> "" Then
+       TxtLinha_Ecf = PFormat(TxtLinha_Ecf, "99#")
+    End If
+End Sub
+Private Sub ImportarCsv()
+    Dim Codigo As String
+    Dim Descricao As String
+    Dim Inicial As String
+    Dim Ordem As String
+    Dim Final As String
+    Dim Tipo As String
+    Dim Formato As String
+    Dim Formula As String
+    Dim Linha_Ecf As String
+
+    If Not (ArquivExiste("F:\P200.CSV")) Then
+       MsgBox "Arquivo F:\P200.CSV Não Existe", vbExclamation, "Atenção!!!"
+       Exit Sub
+    End If
+    Screen.MousePointer = vbHourglass
+    Titulo = Me.Caption
+    '****************************************************************************************************************************
+    SQL = " DROP TABLE " + "T" + UsuarioCodigo + "_X_DinamicaPresTmp"
+    AbreTabela.SqlSELECT (SQL)
+    '****************************************************************************************************************************
+    SQL = " CREATE TABLE " + "T" + UsuarioCodigo + "_X_DinamicaPresTmp AS" + Chr(13)
+    SQL = SQL + " SELECT Redutor,CtaDinamicaPres FROM ContPlano WHERE Empresa = '01'"
+    AbreTabela.SqlSELECT (SQL)
+    '****************************************************************************************************************************
+    SQL = " UPDATE ContPlano SET CtaDinamicaPres = NULL"
+    AbreTabela.SqlSELECT (SQL)
+    '****************************************************************************************************************************
+    SQL = " DELETE ContSpedTabDinamicaPres"
+    AbreTabela.SqlSELECT (SQL)
+    '****************************************************************************************************************************
+    Open "F:\P200.CSV" For Input As #1
+    While Not (EOF(1))
+        Line Input #1, WW
+
+        Codigo = MOcor_Busca(WW, 1, ";")
+        Descricao = Left(UCase(MOcor_Busca(WW, 2, ";")), 150)
+       'Descricao = MChrDos(Descricao)
+       'Descricao = MChrFiltro(Descricao, " ", "z", ".,", False)
+        
+        Me.Caption = Codigo + " " + Descricao: DoEvents
+        
+        Inicial = Trim(MOcor_Busca(WW, 3, ";"))
+        Inicial = Left(Inicial, 2) + "/" + Mid(Inicial, 3, 2) + "/" + Right(Inicial, 4)
+        Inicial = Replace(Inicial, "//", "")
+        
+        Final = Trim(MOcor_Busca(WW, 4, ";"))
+        Final = Left(Final, 2) + "/" + Mid(Final, 3, 2) + "/" + Right(Final, 4)
+        Final = Replace(Final, "//", "")
+        
+        Ordem = MOcor_Busca(WW, 5, ";")
+        Tipo = MOcor_Busca(WW, 6, ";")
+        Formato = MOcor_Busca(WW, 7, ";")
+        Linha_Ecf = MOcor_Busca(WW, 8, ";")
+        
+        Formula = MOcor_Busca(WW, 8, ";")
+        Formula = MChrFiltro(Formula, " ", "z", ".,", False)
+        Formula = MNull(Formula)
+
+        If MVal(Codigo) <> 0 And Descricao <> "" Then
+            SQL = "INSERT INTO ContSpedTabDinamicaPres (Codigo,Descricao,Dt_Ini,Dt_Fim,Ordem,Tipo,Formato,Formula,Linha_Ecf) VALUES ("
+            SQL = SQL + MSqlStr(Codigo) + "," + Chr(13)
+            SQL = SQL + MSqlStr(Descricao) + "," + Chr(13)
+            SQL = SQL + MSqlDat(Inicial) + "," + Chr(13)
+            SQL = SQL + MSqlDat(Final) + "," + Chr(13)
+            SQL = SQL + MSqlStr(Ordem) + "," + Chr(13)
+            SQL = SQL + MSqlStr(Tipo) + "," + Chr(13)
+            SQL = SQL + MSqlStr(Formato) + "," + Chr(13)
+            SQL = SQL + MSqlStr(Formula) + "," + Chr(13)
+            SQL = SQL + MSqlStr(Linha_Ecf) + ")" + Chr(13)
+            AbreTabela.SqlSELECT (SQL)
+        End If
+    Wend
+    Close
+    '****************************************************************************************************************************
+    SQL = " UPDATE " + "T" + UsuarioCodigo + "_X_DinamicaPresTmp SET" + Chr(13)
+    SQL = SQL + " CtaDinamicaPres = NULL" + Chr(13)
+    SQL = SQL + " WHERE CtaDinamicaPres NOT IN (SELECT Codigo FROM ContSpedTabDinamicaPres)"
+    AbreTabela.SqlSELECT (SQL)
+    '****************************************************************************************************************************
+    SQL = " UPDATE ContPlano P SET" + Chr(13)
+    SQL = SQL + " P.CtaDinamicaPres = (SELECT D.CtaDinamicaPres" + Chr(13)
+    SQL = SQL + "                      FROM " + "T" + UsuarioCodigo + "_X_DinamicaPresTmp D" + Chr(13)
+    SQL = SQL + "                      WHERE P.Redutor = D.Redutor" + Chr(13)
+    SQL = SQL + "                      AND   D.CtaDinamicaPres IS NOT NULL" + Chr(13)
+    SQL = SQL + "                      )" + Chr(13)
+    SQL = SQL + " WHERE" + Chr(13)
+    SQL = SQL + " EXISTS (SELECT 1 FROM " + "T" + UsuarioCodigo + "_X_DinamicaPresTmp D" + Chr(13)
+    SQL = SQL + "         WHERE P.Redutor = D.Redutor" + Chr(13)
+    SQL = SQL + "         AND   D.CtaDinamicaPres IS NOT NULL" + Chr(13)
+    SQL = SQL + "        )" + Chr(13)
+    AbreTabela.SqlSELECT (SQL)
+    '****************************************************************************************************************************
+    SQL = " DROP TABLE " + "T" + UsuarioCodigo + "_X_DinamicaPresTmp"
+    AbreTabela.SqlSELECT (SQL)
+    '****************************************************************************************************************************
+    Me.Caption = Titulo
+    Screen.MousePointer = 0
+End Sub
+Private Sub Form_Unload(Cancel As Integer)
+    ServerOk = ""
+End Sub

@@ -1,0 +1,11 @@
+Registro@Registro@##########@F1@TIPOVARCHAR2
+Empresa@Empresa@##@F1@TIPOVARCHAR2
+Data@Data@##/##/####@TIPODATE
+TipoMta@TipoMta@A1@TIPOVARCHAR2
+IrAliquota@IrAliquota@999999#,###@TIPONUMBER
+IrAdcionalTeto@IrAdcionalTeto@999999999999#,##@TIPONUMBER
+CsllAliquota@CsllAliquota@999999#,###@TIPONUMBER
+IrBaseCalculo@IrBaseCalculo@999999999999#,##@TIPONUMBER
+CsllBaseCalculo@CsllBaseCalculo@999999999999#,##@TIPONUMBER
+CsllAdcionalCredito@CsllAdcionalCredito@999999999999#,##@TIPONUMBER
+

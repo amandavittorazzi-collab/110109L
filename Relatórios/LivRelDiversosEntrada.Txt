@@ -1,0 +1,5 @@
+Titulo                                  NomedoRpt
+Consistência                            LivConsEntradaI.rpt
+Resumo_Cfop                             LivResCfopEntradasVII.rpt
+Transf.Entradas                         LivEntradaTrans.rpt
+Resumo_Aliq/Cfop                        LivResAliqEntradasV.rpt

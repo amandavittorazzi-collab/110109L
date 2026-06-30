@@ -1,0 +1,4 @@
+Titulo                                  NomedoRpt
+Remessa/Retorno-Cliente                 AtecnicaSolicitacaoCli.Rpt
+Remessa/Retorno-Grupo                   AtecnicaSolicitacaoFab.Rpt
+Solicitações de Assistência Técnica     AtecnicaSolicitacao.Rpt

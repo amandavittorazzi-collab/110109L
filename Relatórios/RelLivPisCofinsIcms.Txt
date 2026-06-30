@@ -1,0 +1,3 @@
+Titulo                                  NomedoRpt
+Analitico                               LivPisCofinsIcms.Rpt
+Sintético                               LivPisCofinsIcmsSint.Rpt

@@ -1,0 +1,8 @@
+Titulo                                  NomedoRpt
+Inventário Fiscal                       LivEstInv.rpt
+Inventário Fiscal - Itens               LivEstInvItem.rpt
+Inventário Fiscal de Produtos Deb/Cred  LivEstInvItemDC.rpt
+Inventário Fiscal de Produtos Zerados   LivEstInvItemZr.rpt
+Inventário Fiscal de Produtos FCP       LivEstInvItemFCP.rpt
+
+

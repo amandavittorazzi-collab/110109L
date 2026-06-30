@@ -1,0 +1,21 @@
+CREATE OR REPLACE TRIGGER TRG_SPED0205
+BEFORE UPDATE
+ON CADPRODUTO
+FOR EACH ROW
+
+BEGIN
+
+  IF NVL(:OLD.NOME,'0') <> NVL(:NEW.NOME,'0') THEN
+    INSERT INTO SPED0205     (CODIGO,
+                             DATA,
+                             DESCANTERIOR)
+                      VALUES(:OLD.CODIGO,
+                             SYSDATE,
+                             :OLD.NOME);
+  END IF;
+
+EXCEPTION
+  WHEN OTHERS THEN
+      RAISE_APPLICATION_ERROR(-20000,'ERRO NA TRIGGER TRG_SPED0205 - '||SQLERRM);
+
+END;

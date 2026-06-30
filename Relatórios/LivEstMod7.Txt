@@ -1,0 +1,3 @@
+Titulo                                  NomedoRpt
+Modelo 7 - Completo                     LivEstMod7.Rpt
+Modelo 7 - Inventário                   LivEstMod7Inv.Rpt

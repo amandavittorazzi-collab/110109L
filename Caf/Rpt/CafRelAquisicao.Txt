@@ -1,0 +1,3 @@
+Titulo                                  NomedoRpt
+Mensal de Aquisições de Bens            CafBensAquisicao.Rpt
+

@@ -1,0 +1,4 @@
+Titulo                                  NomedoRpt
+Resumo_Cfop                             LivResCfopSaidaSVII.rpt
+Resumo_Aliq/Cfop                        LivResAliqSaidasV.rpt
+Transf.Saídas                           LivSaidaTrans.rpt

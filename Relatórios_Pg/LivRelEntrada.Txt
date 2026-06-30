@@ -1,0 +1,8 @@
+Titulo                                  NomedoRpt
+Registro de Entrada                     LivEntrada.rpt
+Registro de Entrada-(Alf/Dat/Num)       LivEntradaAlf.rpt
+Registro de Entrada-Cst (Dt/Num)        LivEntradaCst.rpt
+Registro de Entrada-Cst (Dt/Alf)        LivEntradaCstAlf.rpt
+Registro de Entrada-Dat/Doc/Forn        LivEntradaCI.rpt
+Registro de Entrada-Data-St Outras      LivEntradaCDST.rpt
+Registro de Entrada-Difal               LivEntradaDifal.rpt

@@ -1,0 +1,2 @@
+Titulo                                  NomedoRpt
+Gems-Lançamentos Livros x Contabilidade ContGems.Rpt

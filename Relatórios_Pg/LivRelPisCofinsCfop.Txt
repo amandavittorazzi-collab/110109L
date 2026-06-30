@@ -1,0 +1,4 @@
+Titulo                                  NomedoRpt
+Resumo Cfop X Tipo Movimento de Ecf     LivPisCofinsGemsRelAnEcf.rpt
+Resumo Cfop X Tipo Movimento de Gems    LivPisCofinsGemsRelAnGems.rpt
+Resumo Cfop X Tipo Movimento de Venda   LivPisCofinsGemsRelAnVenda.rpt

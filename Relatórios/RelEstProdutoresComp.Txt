@@ -1,0 +1,2 @@
+Titulo                                  NomedoRpt
+Comparativo de Entradas                 EstProdutoresComp.Rpt

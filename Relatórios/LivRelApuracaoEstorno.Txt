@@ -1,0 +1,2 @@
+Titulo                                  NomedoRpt
+Relatório de Estorno                    LivEstorno.Rpt

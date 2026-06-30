@@ -1,0 +1,981 @@
+VERSION 5.00
+Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "threed32.ocx"
+Object = "{00025600-0000-0000-C000-000000000046}#5.2#0"; "Crystl32.OCX"
+Object = "{831FDD16-0C5C-11D2-A9FC-0000F8754DA1}#2.2#0"; "MSCOMCTL.OCX"
+Begin VB.Form FrmCadMunicipio 
+   Caption         =   "Cadastro de Municipíos"
+   ClientHeight    =   6375
+   ClientLeft      =   60
+   ClientTop       =   345
+   ClientWidth     =   11475
+   BeginProperty Font 
+      Name            =   "Arial"
+      Size            =   8.25
+      Charset         =   0
+      Weight          =   400
+      Underline       =   0   'False
+      Italic          =   0   'False
+      Strikethrough   =   0   'False
+   EndProperty
+   Icon            =   "FrmCadMunicipio.frx":0000
+   LinkTopic       =   "Form1"
+   MaxButton       =   0   'False
+   MDIChild        =   -1  'True
+   ScaleHeight     =   6375
+   ScaleWidth      =   11475
+   Begin VB.Frame FrmPrincipal 
+      Height          =   5925
+      Left            =   60
+      TabIndex        =   0
+      Top             =   420
+      Width           =   11355
+      Begin VB.TextBox TxtCodigo 
+         Alignment       =   2  'Center
+         Height          =   315
+         Left            =   1380
+         MaxLength       =   8
+         TabIndex        =   6
+         Top             =   1860
+         Width           =   960
+      End
+      Begin VB.TextBox TxtNome 
+         Height          =   315
+         Left            =   1380
+         MaxLength       =   60
+         TabIndex        =   4
+         Top             =   1530
+         Width           =   7200
+      End
+      Begin VB.TextBox TxtUf 
+         Alignment       =   2  'Center
+         Height          =   315
+         Left            =   1380
+         MaxLength       =   2
+         TabIndex        =   2
+         Top             =   1200
+         Width           =   420
+      End
+      Begin Threed.SSCommand Gravar 
+         Height          =   495
+         Left            =   150
+         TabIndex        =   7
+         Top             =   5130
+         Width           =   11115
+         _Version        =   65536
+         _ExtentX        =   19288
+         _ExtentY        =   873
+         _StockProps     =   78
+         Caption         =   "&Gravar"
+         BevelWidth      =   5
+      End
+      Begin Threed.SSCommand Primeiro 
+         Height          =   360
+         Left            =   240
+         TabIndex        =   8
+         Top             =   5160
+         Width           =   360
+         _Version        =   65536
+         _ExtentX        =   635
+         _ExtentY        =   635
+         _StockProps     =   78
+         AutoSize        =   2
+         Picture         =   "FrmCadMunicipio.frx":030A
+      End
+      Begin Threed.SSCommand Anterior 
+         Height          =   360
+         Left            =   600
+         TabIndex        =   9
+         Top             =   5160
+         Width           =   360
+         _Version        =   65536
+         _ExtentX        =   635
+         _ExtentY        =   635
+         _StockProps     =   78
+         AutoSize        =   2
+         Picture         =   "FrmCadMunicipio.frx":0A5C
+      End
+      Begin MSComctlLib.Slider Navega 
+         Height          =   390
+         Left            =   960
+         TabIndex        =   10
+         Top             =   5160
+         Width           =   2955
+         _ExtentX        =   5212
+         _ExtentY        =   688
+         _Version        =   393216
+         TickStyle       =   3
+      End
+      Begin Threed.SSCommand Proximo 
+         Height          =   360
+         Left            =   4020
+         TabIndex        =   11
+         Top             =   5160
+         Width           =   360
+         _Version        =   65536
+         _ExtentX        =   635
+         _ExtentY        =   635
+         _StockProps     =   78
+         AutoSize        =   2
+         Picture         =   "FrmCadMunicipio.frx":11AE
+      End
+      Begin Threed.SSCommand Ultimo 
+         Height          =   360
+         Left            =   4380
+         TabIndex        =   12
+         Top             =   5160
+         Width           =   360
+         _Version        =   65536
+         _ExtentX        =   635
+         _ExtentY        =   635
+         _StockProps     =   78
+         AutoSize        =   2
+         Picture         =   "FrmCadMunicipio.frx":1900
+      End
+      Begin VB.OptionButton OptNome 
+         Caption         =   "Nome"
+         Height          =   315
+         Left            =   5535
+         TabIndex        =   13
+         Top             =   5220
+         Width           =   1000
+      End
+      Begin VB.OptionButton OptCodigo 
+         Caption         =   "Codigo"
+         Height          =   315
+         Left            =   7360
+         TabIndex        =   14
+         Top             =   5220
+         Width           =   1000
+      End
+      Begin Crystal.CrystalReport Imprimir 
+         Left            =   10620
+         Top             =   3840
+         _ExtentX        =   741
+         _ExtentY        =   741
+         _Version        =   348160
+         WindowControlBox=   -1  'True
+         WindowMaxButton =   -1  'True
+         WindowMinButton =   -1  'True
+         WindowState     =   2
+         PrintFileLinesPerPage=   60
+         WindowShowSearchBtn=   -1  'True
+         WindowShowPrintSetupBtn=   -1  'True
+      End
+      Begin MSComctlLib.ImageList ImlOpcoes 
+         Left            =   10740
+         Top             =   120
+         _ExtentX        =   1005
+         _ExtentY        =   1005
+         BackColor       =   -2147483643
+         ImageWidth      =   16
+         ImageHeight     =   16
+         MaskColor       =   12632256
+         _Version        =   393216
+         BeginProperty Images {2C247F25-8591-11D1-B16A-00C0F0283628} 
+            NumListImages   =   9
+            BeginProperty ListImage1 {2C247F27-8591-11D1-B16A-00C0F0283628} 
+               Picture         =   "FrmCadMunicipio.frx":2052
+               Key             =   ""
+            EndProperty
+            BeginProperty ListImage2 {2C247F27-8591-11D1-B16A-00C0F0283628} 
+               Picture         =   "FrmCadMunicipio.frx":236E
+               Key             =   ""
+            EndProperty
+            BeginProperty ListImage3 {2C247F27-8591-11D1-B16A-00C0F0283628} 
+               Picture         =   "FrmCadMunicipio.frx":268A
+               Key             =   ""
+            EndProperty
+            BeginProperty ListImage4 {2C247F27-8591-11D1-B16A-00C0F0283628} 
+               Picture         =   "FrmCadMunicipio.frx":29A6
+               Key             =   ""
+            EndProperty
+            BeginProperty ListImage5 {2C247F27-8591-11D1-B16A-00C0F0283628} 
+               Picture         =   "FrmCadMunicipio.frx":3282
+               Key             =   ""
+            EndProperty
+            BeginProperty ListImage6 {2C247F27-8591-11D1-B16A-00C0F0283628} 
+               Picture         =   "FrmCadMunicipio.frx":359E
+               Key             =   ""
+            EndProperty
+            BeginProperty ListImage7 {2C247F27-8591-11D1-B16A-00C0F0283628} 
+               Picture         =   "FrmCadMunicipio.frx":39F2
+               Key             =   ""
+            EndProperty
+            BeginProperty ListImage8 {2C247F27-8591-11D1-B16A-00C0F0283628} 
+               Picture         =   "FrmCadMunicipio.frx":3E46
+               Key             =   ""
+            EndProperty
+            BeginProperty ListImage9 {2C247F27-8591-11D1-B16A-00C0F0283628} 
+               Picture         =   "FrmCadMunicipio.frx":4162
+               Key             =   ""
+            EndProperty
+         EndProperty
+      End
+      Begin Threed.SSCommand CmdOkEfetivar 
+         Height          =   540
+         Left            =   10680
+         TabIndex        =   16
+         ToolTipText     =   "Efetivar"
+         Top             =   4440
+         Width           =   540
+         _Version        =   65536
+         _ExtentX        =   953
+         _ExtentY        =   953
+         _StockProps     =   78
+         AutoSize        =   1
+         Picture         =   "FrmCadMunicipio.frx":447C
+      End
+      Begin VB.Label LblCodigo 
+         AutoSize        =   -1  'True
+         Caption         =   "&Código :"
+         Height          =   210
+         Left            =   255
+         TabIndex        =   5
+         Top             =   1860
+         Width           =   585
+      End
+      Begin VB.Label LblNome 
+         AutoSize        =   -1  'True
+         Caption         =   "&Nome :"
+         Height          =   210
+         Left            =   250
+         TabIndex        =   3
+         Top             =   1530
+         Width           =   495
+      End
+      Begin VB.Label LblUf 
+         AutoSize        =   -1  'True
+         Caption         =   "&Uf :"
+         Height          =   210
+         Left            =   255
+         TabIndex        =   1
+         Top             =   1200
+         Width           =   255
+      End
+      Begin VB.Label LblNavegacao 
+         Alignment       =   2  'Center
+         BackColor       =   &H8000000D&
+         BeginProperty Font 
+            Name            =   "Arial"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         ForeColor       =   &H80000005&
+         Height          =   225
+         Left            =   150
+         TabIndex        =   17
+         Top             =   4770
+         Width           =   10500
+      End
+   End
+   Begin MSComctlLib.Toolbar TlbOpcoes 
+      Align           =   1  'Align Top
+      Height          =   360
+      Left            =   0
+      TabIndex        =   15
+      Top             =   0
+      Width           =   11475
+      _ExtentX        =   20241
+      _ExtentY        =   635
+      ButtonWidth     =   609
+      ButtonHeight    =   582
+      Appearance      =   1
+      Style           =   1
+      ImageList       =   "ImlOpcoes"
+      _Version        =   393216
+      BeginProperty Buttons {66833FE8-8583-11D1-B16A-00C0F0283628} 
+         NumButtons      =   11
+         BeginProperty Button1 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Key             =   "CmdIncluir"
+            Object.ToolTipText     =   "Incluir"
+            ImageIndex      =   1
+         EndProperty
+         BeginProperty Button2 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Key             =   "CmdExcluir"
+            Object.ToolTipText     =   "Excluir"
+            ImageIndex      =   2
+         EndProperty
+         BeginProperty Button3 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Key             =   "CmdAlterar"
+            Object.ToolTipText     =   "Alterar"
+            ImageIndex      =   3
+         EndProperty
+         BeginProperty Button4 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Key             =   "CmdVerificar"
+            Object.ToolTipText     =   "Verificar"
+            ImageIndex      =   4
+         EndProperty
+         BeginProperty Button5 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Key             =   "CmdConsultar"
+            Object.ToolTipText     =   "Consultar"
+            ImageIndex      =   5
+         EndProperty
+         BeginProperty Button6 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Key             =   "CmdGrid"
+            Object.ToolTipText     =   "Grid"
+            ImageIndex      =   6
+         EndProperty
+         BeginProperty Button7 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Key             =   "CmdListar"
+            Object.ToolTipText     =   "Listar"
+            ImageIndex      =   7
+         EndProperty
+         BeginProperty Button8 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Style           =   3
+         EndProperty
+         BeginProperty Button9 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Key             =   "CmdSair"
+            Object.ToolTipText     =   "Sair"
+            ImageIndex      =   8
+         EndProperty
+         BeginProperty Button10 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Style           =   3
+         EndProperty
+         BeginProperty Button11 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Key             =   "CmdSobre"
+            Object.ToolTipText     =   "Informações Operacionais"
+            ImageIndex      =   9
+         EndProperty
+      EndProperty
+      BorderStyle     =   1
+   End
+End
+Attribute VB_Name = "FrmCadMunicipio"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Dim A As Integer
+Dim Opcao As String
+Dim TblCadMunicipio As Recordset
+Dim TblCadMunicipioAux As Recordset
+Dim Nome As String
+Private Sub Form_Load()
+    ServerOk = "OK"
+    Me.Height = 6885
+    Me.Width = 11595
+    Move (MDIForm1.Width - Width) / 2 - 100, (MDIForm1.Height - Height) / 2 - 950
+    Ativa_Botao
+End Sub
+Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    MDIForm1.StatusBar1.Panels(2).Picture = Me.Icon
+    MDIForm1.StatusBar1.Panels(1) = Me.Caption
+    MDIForm1.StatusBar1.Panels(1).Picture = MDIForm1.Image1.Picture
+End Sub
+Private Sub Frame1_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    MDIForm1.StatusBar1.Panels(2).Picture = Me.Icon
+    MDIForm1.StatusBar1.Panels(1) = Me.Caption
+    MDIForm1.StatusBar1.Panels(1).Picture = MDIForm1.Image1.Picture
+End Sub
+Private Sub Ativa_Botao()
+    '****************************************************************************************************************************
+    '                    HELP
+    '****************************************************************************************************************************
+    Arq = "F:\Integrado\Help\" + Mid(Me.Name, 4) + ".Htm"
+    If Not (ArquivExiste(Arq)) Then
+        On Error GoTo ExitBoton
+        For A = 1 To 30
+            Txt = TlbOpcoes.Buttons(A).Caption
+        Next A
+ExitBoton:
+        On Error GoTo 0
+        TlbOpcoes.Buttons(A - 2).Visible = False
+        TlbOpcoes.Buttons(A - 1).Visible = False
+    End If
+    '****************************************************************************************************************************
+    Opcao = ""
+    MensStatusBar ""
+    TlbOpcoes.Buttons(1).Enabled = True
+    TlbOpcoes.Buttons(2).Enabled = True
+    TlbOpcoes.Buttons(3).Enabled = True
+    TlbOpcoes.Buttons(4).Enabled = True
+    TlbOpcoes.Buttons(5).Enabled = True
+    TlbOpcoes.Buttons(6).Enabled = True
+    TlbOpcoes.Buttons(7).Enabled = True
+    TlbOpcoes.Buttons(9).Enabled = True
+    Gravar.Caption = ""
+    Gravar.Visible = True
+    Gravar.Enabled = False
+    Gravar.Enabled = False
+    Primeiro.Visible = False
+    Anterior.Visible = False
+    Proximo.Visible = False
+    Ultimo.Visible = False
+    Navega.Visible = False
+    OptNome.Visible = False
+    OptCodigo.Visible = False
+    OptNome.Value = False
+    OptCodigo.Value = False
+    Limpa_Campos
+    Desativa_Campos
+End Sub
+Private Sub Desativa_Botao()
+    TlbOpcoes.Buttons(1).Enabled = False
+    TlbOpcoes.Buttons(2).Enabled = False
+    TlbOpcoes.Buttons(3).Enabled = False
+    TlbOpcoes.Buttons(4).Enabled = False
+    TlbOpcoes.Buttons(5).Enabled = False
+    TlbOpcoes.Buttons(6).Enabled = False
+    TlbOpcoes.Buttons(7).Enabled = False
+    TlbOpcoes.Buttons(9).Enabled = False
+    Ativa_Campos
+    Limpa_Campos
+End Sub
+Private Sub Ativa_Campos()
+    TxtNome.Enabled = True
+    TxtCodigo.Enabled = True
+    TxtUf.Enabled = True
+End Sub
+Private Sub Desativa_Campos()
+    TxtNome.Enabled = False
+    TxtCodigo.Enabled = False
+    TxtUf.Enabled = False
+End Sub
+Private Sub Ler_Tabela()
+    If TblCadMunicipio.EOF Or TblCadMunicipio.BOF Then Exit Sub
+    Limpa_Campos
+    SQL = " SELECT * FROM CadMunicipio WHERE Nome = " + MSqlStr(TblCadMunicipio("Nome"))
+    Set TblCadMunicipioAux = AbreTabela.SqlSELECT(SQL)
+    If Not (IsNull(TblCadMunicipioAux("Nome"))) Then TxtNome = Trim(TblCadMunicipioAux("Nome")) Else TxtNome = ""
+    If Not (IsNull(TblCadMunicipioAux("Codigo"))) Then TxtCodigo = Trim(TblCadMunicipioAux("Codigo")) Else TxtCodigo = ""
+    If Not (IsNull(TblCadMunicipioAux("Uf"))) Then TxtUf = Trim(TblCadMunicipioAux("Uf")) Else TxtUf = ""
+    Nome = TxtNome
+    DispLblNavegacao
+End Sub
+Private Sub DispLblNavegacao()
+    If TxtNome <> "" Then
+        LblNavegacao = TxtNome + " " + TxtCodigo
+        LblNavegacao.Visible = True
+    End If
+End Sub
+Private Sub CmdOkEfetivar_Click()
+    If TxtNome = "" Then Exit Sub
+    Botao_Gravar
+End Sub
+Private Sub Gravar_Tabela()
+    '****************************************************************************************************************************
+    Arquivo.BeginTrans
+    '****************************************************************************************************************************
+    Dim Cpo(99) As String
+    Dim CpoDad As String
+    Dim CpoMas(99) As String
+    Dim CpoTxt(99) As String
+    Dim CpoOk As Boolean
+    NCpo = 0
+    NCpo = NCpo + 1: Cpo(NCpo) = "Codigo": CpoTxt(NCpo) = TxtCodigo: CpoMas(NCpo) = "##-#####"
+    NCpo = NCpo + 1: Cpo(NCpo) = "Nome": CpoTxt(NCpo) = TxtNome: CpoMas(NCpo) = "A60"
+    NCpo = NCpo + 1: Cpo(NCpo) = "Uf": CpoTxt(NCpo) = TxtUf: CpoMas(NCpo) = "A2"
+    If Opcao = "E" Then
+        Screen.MousePointer = vbHourglass
+        SQL = " DELETE CadMunicipio WHERE Nome = " + MSqlStr(TxtNome)
+        On Error GoTo Integridade
+        AbreTabela.SqlSELECT (SQL)
+        Screen.MousePointer = 0
+        GoTo ExitSub
+    End If
+    If Opcao = "I" Then
+        Screen.MousePointer = vbHourglass
+        SQL = " INSERT INTO CadMunicipio(" + Chr(13)
+        CpoOk = False
+        For A = 1 To NCpo
+            If Trim(CpoTxt(A)) <> "" Then
+                If CpoOk = True Then SQL = SQL + " , " + Chr(13)
+                CpoOk = True
+                SQL = SQL + Cpo(A)
+            End If
+        Next A
+        SQL = SQL + " )" + Chr(13)
+        SQL = SQL + "VALUES( " + Chr(13)
+        CpoOk = False
+        For A = 1 To NCpo
+            If Trim(CpoTxt(A)) <> "" Then
+                If CpoOk = True Then SQL = SQL + " , " + Chr(13)
+                CpoOk = True
+                If Not (Left(CpoMas(A), 1) = "A" Or CpoMas(A) = "##/##/####") Then
+                    SQL = SQL + MSqlStr(MFormat(CpoTxt(A), CpoMas(A)))
+                End If
+                If Left(CpoMas(A), 1) = "A" Then
+                    SQL = SQL + MSqlStr(Left(CpoTxt(A), Val(Mid(CpoMas(A), 2))))
+                End If
+                If CpoMas(A) = "##/##/####" Then
+                    SQL = SQL + MSqlDat(MFormatDH(CpoTxt(A), CpoMas(A), False))
+                End If
+            End If
+        Next A
+        SQL = SQL + " )" + Chr(13)
+        AbreTabela.SqlSELECT (SQL)
+        Screen.MousePointer = 0
+        GoTo ExitSub
+    End If
+    If Opcao <> "I" Then
+        Screen.MousePointer = vbHourglass
+        SQL = "UPDATE CadMunicipio SET " + Chr(13)
+        For A = 1 To NCpo
+            If Trim(CpoTxt(A)) <> "" Then
+                If Not (Left(CpoMas(A), 1) = "A" Or CpoMas(A) = "##/##/####") Then
+                    CpoDad = MSqlStr(MFormat(CpoTxt(A), CpoMas(A)))
+                End If
+                If Left(CpoMas(A), 1) = "A" Then
+                    CpoDad = MSqlStr(Trim(Left(CpoTxt(A), Val(Mid(CpoMas(A), 2)))))
+                End If
+                If CpoMas(A) = "##/##/####" Then
+                    CpoDad = MSqlDat(MFormatDH(CpoTxt(A), CpoMas(A), False))
+                End If
+                If A <> NCpo Then
+                    SQL = SQL + Cpo(A) + " = " + CpoDad + " ," + Chr(13)
+                Else
+                    SQL = SQL + Cpo(A) + " = " + CpoDad
+                End If
+            Else
+                If A <> NCpo Then
+                    SQL = SQL + Cpo(A) + " = NULL , " + Chr(13)
+                Else
+                    SQL = SQL + Cpo(A) + " = NULL"
+                End If
+            End If
+        Next A
+        SQL = SQL + Chr(13) + "WHERE Nome = " + MSqlStr(Nome)
+        AbreTabela.SqlSELECT (SQL)
+        Screen.MousePointer = 0
+    End If
+    GoTo ExitSub
+Integridade:
+    If Left(Err.Description, 9) = "ORA-02292" Then
+        MsErr = UCase(CStr(Mid(Err.Description, 11)))
+        Ms = Mid(MsErr, InStr(MsErr, "("))
+        MsgBox Ms, vbCritical, "Atenção !!!"
+        Screen.MousePointer = 0
+        Exit Sub
+    End If
+    On Error GoTo 0
+ExitSub:
+    '****************************************************************************************************************************
+    Arquivo.CommitTrans
+    '****************************************************************************************************************************
+End Sub
+Private Sub Limpa_Campos()
+    If TxtNome = "" Then Exit Sub
+    FocoPoint = False
+    TxtNome = ""
+    TxtCodigo = ""
+    TxtUf = ""
+    LblNavegacao.Visible = False
+    LblNavegacao.Caption = ""
+    FocoPoint = False
+    TxtNome.BackColor = &H80000005
+End Sub
+Private Sub Botao_Gravar()
+        '************************************************************************************************************************
+        If Opcao <> "C" Then
+            Gravar.Enabled = True
+            Gravar.SetFocus
+        End If
+End Sub
+Private Sub TlbOpcoes_ButtonClick(ByVal Button As MSComctlLib.Button)
+    '****************************************************************************************************************************
+    CmdOkEfetivar.Visible = False
+    '****************************************************************************************************************************
+    If Button.Key = "CmdIncluir" Then
+        Opcao = "I"
+        Desativa_Botao
+        Gravar.Caption = "&Incluir"
+        Gravar.Enabled = False
+        '************************************************************************************************************************
+        CmdOkEfetivar.Visible = True
+        '************************************************************************************************************************
+        DoEvents
+        TxtUf.SetFocus
+        Exit Sub
+    End If
+    If Button.Key = "CmdExcluir" Then
+        Opcao = "E"
+        Desativa_Botao
+        Gravar.Caption = "&Excluir"
+        Gravar.Enabled = False
+        DoEvents
+        TxtUf.SetFocus
+        Exit Sub
+    End If
+    If Button.Key = "CmdAlterar" Then
+        Opcao = "A"
+        Desativa_Botao
+        Gravar.Caption = "&Alterar"
+        Gravar.Enabled = False
+        '************************************************************************************************************************
+        CmdOkEfetivar.Visible = True
+        '************************************************************************************************************************
+        DoEvents
+        TxtUf.SetFocus
+        Exit Sub
+    End If
+    If Button.Key = "CmdVerificar" Then
+        Opcao = "V"
+        Desativa_Botao
+        Gravar.Caption = "&Ok"
+        Gravar.Enabled = False
+        DoEvents
+        TxtUf.SetFocus
+        Exit Sub
+    End If
+    If Button.Key = "CmdConsultar" Then
+        Opcao = "C"
+        Desativa_Botao
+        Gravar.Visible = False
+        Primeiro.Visible = True
+        Anterior.Visible = True
+        Proximo.Visible = True
+        Ultimo.Visible = True
+        OptNome.Visible = True
+        OptCodigo.Visible = True
+        Navega.Visible = True
+        DoEvents
+        OptNome.SetFocus
+        Exit Sub
+    End If
+    If Button.Key = "CmdListar" Then
+        Screen.MousePointer = vbHourglass
+        Imprimir.Connect = ";UID=" + UsuarioOracle + ";pwd=" + SenhaOracle
+        Imprimir.ReportFileName = CaminhoRelatorio + "CadMunicipio.Rpt"
+        If Not (ArquivExiste(Imprimir.ReportFileName)) Then Screen.MousePointer = 0: Me.Hide: MsgBox "NÃO EXISTE O RELATÓRIO" + Chr(13) + Chr(13) + UCase(Imprimir.ReportFileName), vbExclamation, "Atenção !!!": Me.Show: Exit Sub
+        Imprimir.WindowTitle = "Relatório de Cadastro de CadMunicipio"
+        Imprimir.Action = 1
+        Screen.MousePointer = 0
+        Exit Sub
+    End If
+    If Button.Key = "CmdGrid" Then
+        FrmGridCadMunicipio.Show
+    End If
+    If Button.Key = "CmdSair" Then
+        Unload Me
+        Exit Sub
+    End If
+    If Button.Key = "CmdSobre" Then
+        HelpHtm = "F:\Integrado\Help\" + Mid(Me.Name, 4) + ".Htm"
+        FrmHelpHtm.Show
+        Exit Sub
+    End If
+End Sub
+Private Sub CmdAtualizar_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    FocoPoint = True
+End Sub
+Private Sub Gravar_Click()
+    If Opcao = "V" Then
+        Limpa_Campos
+        GoTo 10
+    End If
+    Gravar_Tabela
+    '****************************************************************************************************************************
+    'Desmarcar para Manter os Dados na Inclusão
+    'If Opcao <> "I" Then
+    Limpa_Campos
+    'End If
+    '****************************************************************************************************************************
+10
+    Gravar.Enabled = False
+    TxtUf.SetFocus
+End Sub
+Private Sub Gravar_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        If Opcao <> "I" Then
+            Limpa_Campos
+        End If
+        Ativa_Botao
+        Exit Sub
+    End If
+End Sub
+Private Sub Primeiro_Click()
+    TblCadMunicipio.MoveFirst
+    Ler_Tabela
+    Navega.Value = 0
+End Sub
+Private Sub Primeiro_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+End Sub
+Private Sub Anterior_Click()
+    If TblCadMunicipio.BOF Then Exit Sub
+    TblCadMunicipio.MovePrevious
+    If TblCadMunicipio.BOF Then Exit Sub
+    Ler_Tabela
+    NavegaPosicao -1
+End Sub
+Private Sub Anterior_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+End Sub
+Private Sub Proximo_Click()
+    If TblCadMunicipio.EOF Then Exit Sub
+    TblCadMunicipio.MoveNext
+    If TblCadMunicipio.EOF Then Exit Sub
+    Ler_Tabela
+    NavegaPosicao 1
+End Sub
+Private Sub Proximo_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+End Sub
+Private Sub Ultimo_Click()
+    On Error Resume Next
+    TblCadMunicipio.MoveLast
+    Ler_Tabela
+    Navega.Value = Navega.Max
+End Sub
+Private Sub Ultimo_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+End Sub
+Private Sub NavegaPosicao(Optional Valor As Integer = 0)
+    On Error Resume Next
+    If Navega.Value + Valor >= 0 Or Navega.Value + Valor <= Navega.Max Then
+        Navega.SelStart = Navega.Value + Valor
+    End If
+    On Error Resume Next
+    Navega.SelStart = TblCadMunicipio.AbsolutePosition
+End Sub
+Private Sub Navega_Change()
+    NavegaPosicao
+End Sub
+Private Sub Navega_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+End Sub
+Private Sub Navega_Scroll()
+    TblCadMunicipio.MoveFirst
+    TblCadMunicipio.Move CLng(Navega.SelStart) - 1
+    Ler_Tabela
+End Sub
+Private Sub OptNome_Click()
+    Screen.MousePointer = vbHourglass
+    Limpa_Campos
+    On Error Resume Next
+    Navega.Min = 0
+    SQL = " SELECT Count(*) FROM CadMunicipio"
+    Set TblCons = AbreTabela.SqlSELECT(SQL)
+    If Not IsNull(TblCons(0)) Then
+        Navega.Max = TblCons(0)
+    Else
+        Navega.Max = 1
+    End If
+    Set TblCons = Nothing
+    '****************************************************************************************************************************
+    SQL = " SELECT Nome FROM CadMunicipio"
+    SQL = SQL + " ORDER BY Nome"
+    Set TblCadMunicipio = AbreTabela.SqlSELECT(SQL)
+    TblCadMunicipio.MoveFirst
+    Screen.MousePointer = 0
+    Ler_Tabela
+    Navega.Value = 0
+    Proximo.SetFocus
+End Sub
+Private Sub OptNome_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+End Sub
+Private Sub OptCodigo_Click()
+    Screen.MousePointer = vbHourglass
+    Limpa_Campos
+    On Error Resume Next
+    Navega.Min = 0
+    SQL = " SELECT Count(*) FROM CadMunicipio"
+    Set TblCons = AbreTabela.SqlSELECT(SQL)
+    If Not IsNull(TblCons(0)) Then
+        Navega.Max = TblCons(0)
+    Else
+        Navega.Max = 1
+    End If
+    Set TblCons = Nothing
+    '****************************************************************************************************************************
+    SQL = " SELECT Nome FROM CadMunicipio"
+    SQL = SQL + " ORDER BY Codigo"
+    Set TblCadMunicipio = AbreTabela.SqlSELECT(SQL)
+    TblCadMunicipio.MoveFirst
+    Screen.MousePointer = 0
+    Ler_Tabela
+    Navega.Value = 0
+    Proximo.SetFocus
+End Sub
+Private Sub OptCodigo_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+End Sub
+Private Sub TxtNome_GotFocus()
+    If Opcao = "" Then Exit Sub
+    If Opcao = "I" Then
+        TxtNome.Locked = False
+    Else
+        TxtNome.Locked = False
+    End If
+    MensStatusBar "[F1]-Grid"
+    TxtNome.SelStart = 0
+    TxtNome.SelLength = Len(TxtNome)
+    TxtNome.BackColor = &H80000016
+End Sub
+Private Sub TxtNome_KeyDown(KeyCode As Integer, Shift As Integer)
+    If KeyCode = vbKeyF1 Or KeyCode = vbKeyF9 Then
+        TxtNome = ""
+        FocoPoint = True
+        FGrid = True
+        Set Foco = Me.TxtNome
+        FrmGridCadMunicipio.Show
+    End If
+    If KeyCode = vbKeyUp Then Sendkeys "+{TAB}"
+    If KeyCode = vbKeyDown Then Sendkeys "{TAB}"
+End Sub
+Private Sub TxtNome_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+    KeyAscii = Asc(UCase(Chr(KeyAscii)))
+    If KeyAscii = 8 Then Exit Sub
+    If KeyAscii = 13 Then
+        KeyAscii = 0
+        If TxtNome = "" Then
+            Limpa_Campos
+            Ativa_Botao
+            Exit Sub
+        End If
+        Sendkeys "{TAB}"
+        Exit Sub
+    End If
+    If KeyAscii = Asc("'") Then KeyAscii = 0: Exit Sub
+End Sub
+Private Sub TxtNome_LostFocus()
+    TxtNome.BackColor = &H80000005
+    MensStatusBar ""
+    If Opcao = "C" Then
+        Exit Sub
+    End If
+    If TxtNome = "" Then Exit Sub
+    DispLblNavegacao
+    
+    SQL = " SELECT Nome FROM Cep WHERE Nome = " + MSqlStr(TxtNome) + " AND UF = " + MSqlStr(TxtUf)
+    Set TblConsCep = AbreTabela.SqlSELECT(SQL)
+    If TblConsCep.EOF Then
+        MsgBox "Não Cadastrado como Cidade do Cep para esta UF", vbExclamation, "Atenção !!!"
+        Limpa_Campos
+        TxtUf.SetFocus
+        Exit Sub
+    End If
+    
+    SQL = " SELECT Nome FROM CadMunicipio WHERE Nome = " + MSqlStr(TxtNome) + " AND UF = " + MSqlStr(TxtUf)
+    Set TblCadMunicipio = AbreTabela.SqlSELECT(SQL)
+    If Not (TblCadMunicipio.EOF) Then
+        If Opcao = "I" Then
+            Ler_Tabela
+            MsgBox "Já Cadastrado", vbExclamation, "Atenção !!!"
+            Limpa_Campos
+            TxtUf.SetFocus
+            Exit Sub
+        End If
+        If Opcao = "V" Then
+            Ler_Tabela
+            Gravar.Enabled = True
+            Gravar.SetFocus
+            Exit Sub
+        End If
+        If Opcao = "A" Then Ler_Tabela: Exit Sub
+        If Opcao = "E" Then Ler_Tabela: Gravar.Enabled = True: Gravar.SetFocus: Exit Sub
+        If Opcao = "C" Then Ler_Tabela: Proximo.SetFocus: Exit Sub
+    Else
+        If Opcao = "A" Or Opcao = "E" Or Opcao = "V" Then
+            MsgBox "Não Cadastrado", vbExclamation, "Atenção !!!"
+            TxtUf.SetFocus
+            Exit Sub
+        End If
+    End If
+End Sub
+Private Sub TxtCodigo_GotFocus()
+    TxtCodigo.SelStart = 0
+    TxtCodigo.SelLength = Len(TxtCodigo)
+    TxtCodigo.BackColor = &H80000016
+End Sub
+Private Sub TxtCodigo_KeyDown(KeyCode As Integer, Shift As Integer)
+    If KeyCode = vbKeyUp Then Sendkeys "+{TAB}"
+    If KeyCode = vbKeyDown Then Sendkeys "{TAB}"
+End Sub
+Private Sub TxtCodigo_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+    KeyAscii = Asc(UCase(Chr(KeyAscii)))
+    If KeyAscii = 8 Then Exit Sub
+    If KeyAscii = 13 Then
+        KeyAscii = 0
+        Sendkeys "{TAB}"
+        Exit Sub
+    End If
+    If KeyAscii = Asc("'") Then KeyAscii = 0: Exit Sub
+    If KeyAscii < Asc("0") Or KeyAscii > Asc("9") Then KeyAscii = 0: Exit Sub
+End Sub
+Private Sub TxtCodigo_LostFocus()
+    TxtCodigo.BackColor = &H80000005
+    If TxtCodigo <> "" Then
+        TxtCodigo = MFormat(TxtCodigo, "##-#####")
+    End If
+End Sub
+Private Sub TxtUf_GotFocus()
+    TxtUf.SelStart = 0
+    TxtUf.SelLength = Len(TxtUf)
+    TxtUf.BackColor = &H80000016
+End Sub
+Private Sub TxtUf_KeyDown(KeyCode As Integer, Shift As Integer)
+    If KeyCode = vbKeyUp Then Sendkeys "+{TAB}"
+    If KeyCode = vbKeyDown Then Sendkeys "{TAB}"
+End Sub
+Private Sub TxtUf_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+    KeyAscii = Asc(UCase(Chr(KeyAscii)))
+    If KeyAscii = 8 Then Exit Sub
+    If KeyAscii = 13 Then
+        KeyAscii = 0
+        Sendkeys "{TAB}"
+        Exit Sub
+    End If
+    If KeyAscii = Asc("'") Then KeyAscii = 0: Exit Sub
+    If KeyAscii < Asc("A") Or KeyAscii > Asc("Z") Then KeyAscii = 0: Exit Sub
+End Sub
+Private Sub TxtUf_LostFocus()
+    TxtUf.BackColor = &H80000005
+    If TxtUf = "" Then Exit Sub
+    If Vinculo_UF(TxtUf) = False Then
+        MsgBox "UF Inválido !!!", vbExclamation, "Atenção !!!"
+        TxtUf.SetFocus
+        Exit Sub
+    End If
+End Sub
+Private Sub Form_Unload(Cancel As Integer)
+    ServerOk = ""
+End Sub

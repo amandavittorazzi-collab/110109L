@@ -1,0 +1,4 @@
+Titulo                                  NomedoRpt
+Conf.Pis e Cofins Analítico             LivConfPisCofins.rpt
+Conf.Pis e Cofins Analítico-Produto     LivConfPisCofinsProd.rpt
+Conf.Pis e Cofins Sintético             LivConfPisCofinsSint.rpt

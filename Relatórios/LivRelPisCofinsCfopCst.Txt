@@ -1,0 +1,4 @@
+Titulo                                  NomedoRpt
+Resumo Cfop X Cst de Ecf                LivPisCofinsGemsRelCstEcf.rpt
+Resumo Cfop X Cst de Gems               LivPisCofinsGemsRelCstGems.rpt
+Resumo Cfop X Cst de Venda              LivPisCofinsGemsRelCstVenda.rpt

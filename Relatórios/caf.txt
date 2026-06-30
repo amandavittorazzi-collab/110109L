@@ -1,0 +1,43 @@
+ O volume na unidade F ‚ Dados
+ O N£mero de S‚rie do Volume ‚ 07F1-15F1
+
+ Pasta de F:\Integrado\Linner\Rpt
+
+09/03/2021  11:00            72.192 CafBens.rpt
+09/03/2021  11:00           101.790 CafBensAn.rpt
+09/03/2021  11:00           109.762 CafBensAnTT.rpt
+09/03/2021  11:00         1.274.838 CafBensAquisicao.rpt
+09/03/2021  11:00         1.275.154 CafBensBaixa.rpt
+09/03/2021  11:00         1.222.656 CafBensBaixar.rpt
+09/03/2021  11:00         1.303.430 CafBensCalculo.rpt
+09/03/2021  11:00         1.262.592 CafBensCalculoRes.rpt
+09/03/2021  11:00         1.228.288 CafBensCCusto.rpt
+09/03/2021  11:00         1.228.800 CafBensConf.rpt
+09/03/2021  11:00         1.254.912 CafBensConferencia.rpt
+09/03/2021  11:00         1.255.936 CafBensConfSint.rpt
+17/03/2021  10:32         1.278.200 CafBensCorrecao.rpt
+17/03/2021  11:07         1.383.411 CafBensCorrMapa.rpt
+17/03/2021  11:15         1.384.985 CafBensCorrMapaII.rpt
+17/03/2021  10:42         1.264.128 CafBensCorrMonAnual.rpt
+09/03/2021  11:00         1.229.312 CafBensEmpenho.rpt
+09/03/2021  11:00            49.664 CafBensFormacao.rpt
+09/03/2021  11:00         1.222.656 CafBensGLCC.rpt
+09/03/2021  11:00         1.231.360 CafBensGrupo.rpt
+09/03/2021  11:00            72.192 CafBensI.rpt
+09/03/2021  11:00            56.320 CafBensII.rpt
+09/03/2021  11:00            47.104 CafBensIII.rpt
+09/03/2021  11:00         1.235.968 CafBensInventario.rpt
+09/03/2021  11:00         1.227.776 CafBensLocal.rpt
+09/03/2021  11:00         1.225.728 CafBensRazot.rpt
+09/03/2021  11:00         1.213.440 CafBensVrAtual.rpt
+09/03/2021  11:00            83.456 CafBens_X.rpt
+09/03/2021  11:00         1.208.320 CafClasse.rpt
+09/03/2021  11:00            41.984 CafEmpenho.rpt
+09/03/2021  11:00         1.209.344 CafGrupo.rpt
+09/03/2021  11:00         1.208.320 CafLocal.rpt
+09/03/2021  11:00         1.231.872 CafRazaoCorrecao.rpt
+09/03/2021  11:00         1.232.896 CafRazaoDepreciacao.rpt
+09/03/2021  11:00            47.104 CafResumo.rpt
+09/03/2021  11:00         1.212.928 CafUfir.rpt
+              36 arquivo(s)     33.188.818 bytes
+               0 pasta(s)   157.595.000.832 bytes dispon¡veis

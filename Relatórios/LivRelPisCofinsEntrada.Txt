@@ -1,0 +1,2 @@
+Titulo                                  NomedoRpt
+PisCofins Ent/Saí-Memória Calculo       LivRelPisCofinsEntrada.rpt

@@ -1,0 +1,4 @@
+Titulo                                  NomedoRpt
+Entrega Futura-Clientes/Analitico       VenEntrFutura.Rpt
+Entrega Futura-Clientes/Sintético       VenEntrFuturaSint.Rpt
+Entrega Futura-Saldo de Produtos        VenEntrFuturaProd.Rpt

@@ -1,0 +1,5 @@
+Titulo                                  ModeloEtiqueta
+01-Produtos DEPOSITO - Mod. 100_x_60    01
+02-Preços - Mod. 50_X_70 2 Colunas      02
+03-ENTREGA- Mod. 100_x_60               03
+

@@ -1,0 +1,4 @@
+Titulo                                  NomedoRpt
+Detalhamento R1050-Analítico            LivPisCofins1050.Rpt
+Detalhamento R1050-Data                 LivPisCofins1050Dt.Rpt
+Detalhamento R1050-Data/Tipo            LivPisCofins1050DtTp.Rpt

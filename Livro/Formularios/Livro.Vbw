@@ -1,0 +1,4 @@
+FrmSenha = 0, 0, 867, 320, C, 44, 44, 926, 366, C
+FrmGridLivParametro = 110, 0, 1358, 585, C, 0, 0, 882, 322, C
+FrmLivConsFornecedor = 242, 448, 1278, 1020, C, 44, 1687912620, 926, 1687912942, C
+FrmLivParametro = 66, 66, 934, 468, C, 154, 154, 1036, 476, C

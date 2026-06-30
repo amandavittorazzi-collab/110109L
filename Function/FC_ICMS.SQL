@@ -1,0 +1,23 @@
+CREATE OR REPLACE FUNCTION FC_ICMS  ( P_PRODUTO   CADPRODUTOALIQICMS.PRODUTO%TYPE ,
+                                       P_DATA      CADPRODUTOALIQICMS.INICIO%TYPE
+                                      ) RETURN NUMBER IS  V_CODIGO CADPRODUTOALIQICMS.ALIQICMS%TYPE;
+
+
+CURSOR ICMS IS
+
+        SELECT  ALIQICMS
+          FROM (
+                SELECT ALIQICMS  FROM CADPRODUTOALIQICMS
+                WHERE PRODUTO   = P_PRODUTO
+                AND   INICIO    <= P_DATA
+                ORDER BY INICIO DESC
+            )
+        WHERE
+        ROWNUM = 1 ;
+
+BEGIN
+  OPEN ICMS;
+      FETCH ICMS INTO V_CODIGO;
+  CLOSE ICMS;
+  RETURN(V_CODIGO);
+END;

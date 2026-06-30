@@ -1,0 +1,14 @@
+Titulo                                  NomedoRpt
+Cadastro de Bens                        CafBens_X.rpt
+Cadastro de Bens por Ccusto             CafBensCcusto.rpt
+Cadastro de Bens por Grupo              CafBensGrupo.rpt
+Cadastro de Bens por Local              CafBensLocal.rpt
+Calc. Depr. Conferencia Resumido        CafBensCalculoRes.rpt
+Calculo Depreciação Conferencia         CafBensCALCULO.rpt
+Declaração de Empenho                   CafBensEmpenho.rpt
+Relatorio de Bens a Baixar              CafBensBaixar.rpt
+Relatorio de Conferencia                CafBensConf.rpt
+Relatorio de Conferencia Sintetica      CafBensConfSint.rpt
+Relatorio de ConferenciaII              CafBensConferencia.rpt
+Relatorio de Inventario de Bens         CafBensInventario.rpt
+Relatorio de Valores Atuais por Loja    CafBensVrAtual.rpt

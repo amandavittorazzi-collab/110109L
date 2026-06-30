@@ -1,0 +1,1639 @@
+VERSION 5.00
+Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "threed32.ocx"
+Object = "{00025600-0000-0000-C000-000000000046}#5.2#0"; "Crystl32.OCX"
+Object = "{831FDD16-0C5C-11D2-A9FC-0000F8754DA1}#2.2#0"; "MSCOMCTL.OCX"
+Begin VB.Form FrmContSpedEcfPlano 
+   Caption         =   "Cadastro do Plano de Contas Referêncial-SPED ECF"
+   ClientHeight    =   6375
+   ClientLeft      =   60
+   ClientTop       =   345
+   ClientWidth     =   11475
+   BeginProperty Font 
+      Name            =   "Arial"
+      Size            =   8.25
+      Charset         =   0
+      Weight          =   400
+      Underline       =   0   'False
+      Italic          =   0   'False
+      Strikethrough   =   0   'False
+   EndProperty
+   Icon            =   "FrmContSpedEcfPlano.frx":0000
+   LinkTopic       =   "Form1"
+   MaxButton       =   0   'False
+   MDIChild        =   -1  'True
+   ScaleHeight     =   6375
+   ScaleWidth      =   11475
+   Begin VB.Frame FrmPrincipal 
+      Height          =   5925
+      Left            =   60
+      TabIndex        =   0
+      Top             =   420
+      Width           =   11355
+      Begin VB.TextBox TxtNatureza 
+         Alignment       =   2  'Center
+         Height          =   315
+         Left            =   10470
+         MaxLength       =   2
+         TabIndex        =   18
+         Top             =   870
+         Width           =   420
+      End
+      Begin VB.TextBox TxtNivel 
+         Alignment       =   2  'Center
+         Height          =   315
+         Left            =   9030
+         MaxLength       =   1
+         TabIndex        =   16
+         Top             =   870
+         Width           =   240
+      End
+      Begin VB.TextBox TxtSuperior 
+         Alignment       =   2  'Center
+         Height          =   315
+         Left            =   8610
+         MaxLength       =   19
+         TabIndex        =   4
+         Top             =   150
+         Width           =   2280
+      End
+      Begin VB.TextBox TxtTipo 
+         Alignment       =   2  'Center
+         Height          =   315
+         Left            =   7890
+         MaxLength       =   1
+         TabIndex        =   14
+         ToolTipText     =   "(S)intético    (A)nalitico"
+         Top             =   870
+         Width           =   240
+      End
+      Begin VB.TextBox TxtOrdem 
+         Alignment       =   2  'Center
+         Height          =   315
+         Left            =   6480
+         MaxLength       =   4
+         TabIndex        =   12
+         Top             =   870
+         Width           =   500
+      End
+      Begin VB.TextBox TxtClassificacao 
+         Alignment       =   2  'Center
+         Height          =   315
+         Left            =   1440
+         MaxLength       =   19
+         TabIndex        =   2
+         Top             =   150
+         Width           =   2280
+      End
+      Begin VB.TextBox TxtDescricao 
+         Height          =   315
+         Left            =   1440
+         MaxLength       =   150
+         TabIndex        =   6
+         Top             =   510
+         Width           =   9465
+      End
+      Begin VB.TextBox TxtInicial 
+         Alignment       =   2  'Center
+         Height          =   315
+         Left            =   1440
+         MaxLength       =   10
+         TabIndex        =   8
+         Top             =   870
+         Width           =   1200
+      End
+      Begin VB.TextBox TxtFinal 
+         Alignment       =   2  'Center
+         Height          =   315
+         Left            =   3390
+         MaxLength       =   10
+         TabIndex        =   10
+         Top             =   870
+         Width           =   1200
+      End
+      Begin VB.TextBox TxtObservacao 
+         Height          =   2775
+         Left            =   1380
+         MaxLength       =   3000
+         MultiLine       =   -1  'True
+         ScrollBars      =   2  'Vertical
+         TabIndex        =   20
+         Top             =   1620
+         Width           =   9500
+      End
+      Begin Threed.SSCommand Gravar 
+         Height          =   495
+         Left            =   120
+         TabIndex        =   21
+         Top             =   5160
+         Width           =   11115
+         _Version        =   65536
+         _ExtentX        =   19288
+         _ExtentY        =   873
+         _StockProps     =   78
+         Caption         =   "&Gravar"
+         BevelWidth      =   5
+      End
+      Begin Threed.SSCommand Primeiro 
+         Height          =   360
+         Left            =   240
+         TabIndex        =   22
+         Top             =   5160
+         Width           =   360
+         _Version        =   65536
+         _ExtentX        =   635
+         _ExtentY        =   635
+         _StockProps     =   78
+         AutoSize        =   2
+         Picture         =   "FrmContSpedEcfPlano.frx":08CA
+      End
+      Begin Threed.SSCommand Anterior 
+         Height          =   360
+         Left            =   600
+         TabIndex        =   23
+         Top             =   5160
+         Width           =   360
+         _Version        =   65536
+         _ExtentX        =   635
+         _ExtentY        =   635
+         _StockProps     =   78
+         AutoSize        =   2
+         Picture         =   "FrmContSpedEcfPlano.frx":101C
+      End
+      Begin MSComctlLib.Slider Navega 
+         Height          =   390
+         Left            =   960
+         TabIndex        =   24
+         Top             =   5160
+         Width           =   2955
+         _ExtentX        =   5212
+         _ExtentY        =   688
+         _Version        =   393216
+         TickStyle       =   3
+      End
+      Begin Threed.SSCommand Proximo 
+         Height          =   360
+         Left            =   4020
+         TabIndex        =   25
+         Top             =   5160
+         Width           =   360
+         _Version        =   65536
+         _ExtentX        =   635
+         _ExtentY        =   635
+         _StockProps     =   78
+         AutoSize        =   2
+         Picture         =   "FrmContSpedEcfPlano.frx":176E
+      End
+      Begin Threed.SSCommand Ultimo 
+         Height          =   360
+         Left            =   4380
+         TabIndex        =   26
+         Top             =   5160
+         Width           =   360
+         _Version        =   65536
+         _ExtentX        =   635
+         _ExtentY        =   635
+         _StockProps     =   78
+         AutoSize        =   2
+         Picture         =   "FrmContSpedEcfPlano.frx":1EC0
+      End
+      Begin Threed.SSCommand CmdAtualizar 
+         Height          =   360
+         Left            =   4740
+         TabIndex        =   27
+         Top             =   5160
+         Visible         =   0   'False
+         Width           =   360
+         _Version        =   65536
+         _ExtentX        =   1667
+         _ExtentY        =   1482
+         _StockProps     =   78
+         Picture         =   "FrmContSpedEcfPlano.frx":2612
+      End
+      Begin VB.OptionButton OptClassificacao 
+         Caption         =   "Classificacao"
+         Height          =   315
+         Left            =   5535
+         TabIndex        =   28
+         Top             =   5220
+         Width           =   1485
+      End
+      Begin VB.OptionButton OptDescricao 
+         Caption         =   "Descricao"
+         Height          =   315
+         Left            =   7360
+         TabIndex        =   29
+         Top             =   5220
+         Width           =   1725
+      End
+      Begin Crystal.CrystalReport Imprimir 
+         Left            =   10830
+         Top             =   5550
+         _ExtentX        =   741
+         _ExtentY        =   741
+         _Version        =   348160
+         WindowControlBox=   -1  'True
+         WindowMaxButton =   -1  'True
+         WindowMinButton =   -1  'True
+         WindowState     =   2
+         PrintFileLinesPerPage=   60
+         WindowShowGroupTree=   -1  'True
+         WindowShowSearchBtn=   -1  'True
+         WindowShowPrintSetupBtn=   -1  'True
+      End
+      Begin MSComctlLib.ImageList ImlOpcoes 
+         Left            =   180
+         Top             =   5370
+         _ExtentX        =   1005
+         _ExtentY        =   1005
+         BackColor       =   -2147483643
+         ImageWidth      =   16
+         ImageHeight     =   16
+         MaskColor       =   12632256
+         _Version        =   393216
+         BeginProperty Images {2C247F25-8591-11D1-B16A-00C0F0283628} 
+            NumListImages   =   10
+            BeginProperty ListImage1 {2C247F27-8591-11D1-B16A-00C0F0283628} 
+               Picture         =   "FrmContSpedEcfPlano.frx":2BAC
+               Key             =   ""
+            EndProperty
+            BeginProperty ListImage2 {2C247F27-8591-11D1-B16A-00C0F0283628} 
+               Picture         =   "FrmContSpedEcfPlano.frx":2EC8
+               Key             =   ""
+            EndProperty
+            BeginProperty ListImage3 {2C247F27-8591-11D1-B16A-00C0F0283628} 
+               Picture         =   "FrmContSpedEcfPlano.frx":31E4
+               Key             =   ""
+            EndProperty
+            BeginProperty ListImage4 {2C247F27-8591-11D1-B16A-00C0F0283628} 
+               Picture         =   "FrmContSpedEcfPlano.frx":3500
+               Key             =   ""
+            EndProperty
+            BeginProperty ListImage5 {2C247F27-8591-11D1-B16A-00C0F0283628} 
+               Picture         =   "FrmContSpedEcfPlano.frx":3DDC
+               Key             =   ""
+            EndProperty
+            BeginProperty ListImage6 {2C247F27-8591-11D1-B16A-00C0F0283628} 
+               Picture         =   "FrmContSpedEcfPlano.frx":40F8
+               Key             =   ""
+            EndProperty
+            BeginProperty ListImage7 {2C247F27-8591-11D1-B16A-00C0F0283628} 
+               Picture         =   "FrmContSpedEcfPlano.frx":454C
+               Key             =   ""
+            EndProperty
+            BeginProperty ListImage8 {2C247F27-8591-11D1-B16A-00C0F0283628} 
+               Picture         =   "FrmContSpedEcfPlano.frx":49A0
+               Key             =   ""
+            EndProperty
+            BeginProperty ListImage9 {2C247F27-8591-11D1-B16A-00C0F0283628} 
+               Picture         =   "FrmContSpedEcfPlano.frx":4CBC
+               Key             =   ""
+            EndProperty
+            BeginProperty ListImage10 {2C247F27-8591-11D1-B16A-00C0F0283628} 
+               Picture         =   "FrmContSpedEcfPlano.frx":4FD6
+               Key             =   ""
+            EndProperty
+         EndProperty
+      End
+      Begin Threed.SSCommand CmdOkEfetivar 
+         Height          =   540
+         Left            =   10680
+         TabIndex        =   31
+         ToolTipText     =   "Efetivar"
+         Top             =   4440
+         Width           =   540
+         _Version        =   65536
+         _ExtentX        =   953
+         _ExtentY        =   953
+         _StockProps     =   78
+         AutoSize        =   1
+         Picture         =   "FrmContSpedEcfPlano.frx":30642
+      End
+      Begin VB.Label LblNatureza 
+         AutoSize        =   -1  'True
+         Caption         =   "&Natureza :"
+         Height          =   210
+         Left            =   9630
+         TabIndex        =   17
+         Top             =   870
+         Width           =   750
+      End
+      Begin VB.Label LblNivel 
+         AutoSize        =   -1  'True
+         Caption         =   "&Nivel :"
+         Height          =   210
+         Left            =   8520
+         TabIndex        =   15
+         Top             =   870
+         Width           =   435
+      End
+      Begin VB.Label LblSuperiorr 
+         AutoSize        =   -1  'True
+         Caption         =   "&Classificação Superior :"
+         Height          =   210
+         Left            =   6690
+         TabIndex        =   3
+         Top             =   180
+         Width           =   1725
+      End
+      Begin VB.Label LblTipo 
+         AutoSize        =   -1  'True
+         Caption         =   "&Tipo :"
+         Height          =   210
+         Left            =   7410
+         TabIndex        =   13
+         Top             =   870
+         Width           =   390
+      End
+      Begin VB.Label LblOrdem 
+         AutoSize        =   -1  'True
+         Caption         =   "&Ordem :"
+         Height          =   210
+         Left            =   5790
+         TabIndex        =   11
+         Top             =   870
+         Width           =   570
+      End
+      Begin VB.Label LblClassificacao 
+         AutoSize        =   -1  'True
+         Caption         =   "&Classificação :"
+         Height          =   210
+         Left            =   270
+         TabIndex        =   1
+         Top             =   150
+         Width           =   1065
+      End
+      Begin VB.Label LblDescricao 
+         AutoSize        =   -1  'True
+         Caption         =   "&Descrição :"
+         Height          =   210
+         Left            =   270
+         TabIndex        =   5
+         Top             =   510
+         Width           =   825
+      End
+      Begin VB.Label LblInicial 
+         AutoSize        =   -1  'True
+         Caption         =   "&Periodo Inicial :"
+         Height          =   210
+         Left            =   270
+         TabIndex        =   7
+         Top             =   870
+         Width           =   1065
+      End
+      Begin VB.Label LblFinal 
+         AutoSize        =   -1  'True
+         Caption         =   "&Final :"
+         Height          =   210
+         Left            =   2880
+         TabIndex        =   9
+         Top             =   870
+         Width           =   420
+      End
+      Begin VB.Label LblObservacao 
+         AutoSize        =   -1  'True
+         Caption         =   "&Observação :"
+         Height          =   210
+         Left            =   210
+         TabIndex        =   19
+         Top             =   1620
+         Width           =   990
+      End
+      Begin VB.Label LblNavegacao 
+         Alignment       =   2  'Center
+         BackColor       =   &H8000000D&
+         BeginProperty Font 
+            Name            =   "Arial"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         ForeColor       =   &H80000005&
+         Height          =   225
+         Left            =   150
+         TabIndex        =   32
+         Top             =   4770
+         Width           =   10500
+      End
+   End
+   Begin MSComctlLib.Toolbar TlbOpcoes 
+      Align           =   1  'Align Top
+      Height          =   360
+      Left            =   0
+      TabIndex        =   30
+      Top             =   0
+      Width           =   11475
+      _ExtentX        =   20241
+      _ExtentY        =   635
+      ButtonWidth     =   609
+      ButtonHeight    =   582
+      Appearance      =   1
+      Style           =   1
+      ImageList       =   "ImlOpcoes"
+      _Version        =   393216
+      BeginProperty Buttons {66833FE8-8583-11D1-B16A-00C0F0283628} 
+         NumButtons      =   12
+         BeginProperty Button1 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Key             =   "CmdIncluir"
+            Object.ToolTipText     =   "Incluir"
+            ImageIndex      =   1
+         EndProperty
+         BeginProperty Button2 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Key             =   "CmdExcluir"
+            Object.ToolTipText     =   "Excluir"
+            ImageIndex      =   2
+         EndProperty
+         BeginProperty Button3 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Key             =   "CmdAlterar"
+            Object.ToolTipText     =   "Alterar"
+            ImageIndex      =   3
+         EndProperty
+         BeginProperty Button4 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Key             =   "CmdVerificar"
+            Object.ToolTipText     =   "Verificar"
+            ImageIndex      =   4
+         EndProperty
+         BeginProperty Button5 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Key             =   "CmdConsultar"
+            Object.ToolTipText     =   "Consultar"
+            ImageIndex      =   5
+         EndProperty
+         BeginProperty Button6 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Key             =   "CmdGrid"
+            Object.ToolTipText     =   "Grid"
+            ImageIndex      =   6
+         EndProperty
+         BeginProperty Button7 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Key             =   "CmdListar"
+            Object.ToolTipText     =   "Listar"
+            ImageIndex      =   7
+         EndProperty
+         BeginProperty Button8 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Key             =   "CmdExcel"
+            Object.ToolTipText     =   "Importar Tabela Csv"
+            ImageIndex      =   10
+         EndProperty
+         BeginProperty Button9 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Style           =   3
+         EndProperty
+         BeginProperty Button10 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Key             =   "CmdSair"
+            Object.ToolTipText     =   "Sair"
+            ImageIndex      =   8
+         EndProperty
+         BeginProperty Button11 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Style           =   3
+         EndProperty
+         BeginProperty Button12 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+            Key             =   "CmdSobre"
+            Object.ToolTipText     =   "Informações Operacionais"
+            ImageIndex      =   9
+         EndProperty
+      EndProperty
+      BorderStyle     =   1
+   End
+End
+Attribute VB_Name = "FrmContSpedEcfPlano"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Dim A As Integer
+Dim Opcao As String
+Dim TblContSpedEcfPlano As Recordset
+Dim TblContSpedPlanoAux As Recordset
+Dim Classificacao As String
+Private Sub Form_Load()
+    Me.Height = 6885
+    Me.Width = 11595
+    Move (MDIForm1.Width - Width) / 2 - 100, (MDIForm1.Height - Height) / 2 - 850
+    Ativa_Botao
+End Sub
+Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    MDIForm1.StatusBar1.Panels(2).Picture = Me.Icon
+    MDIForm1.StatusBar1.Panels(1) = Me.Caption
+    MDIForm1.StatusBar1.Panels(1).Picture = MDIForm1.Image1.Picture
+End Sub
+Private Sub Frame1_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    MDIForm1.StatusBar1.Panels(2).Picture = Me.Icon
+    MDIForm1.StatusBar1.Panels(1) = Me.Caption
+    MDIForm1.StatusBar1.Panels(1).Picture = MDIForm1.Image1.Picture
+End Sub
+Private Sub Ativa_Botao()
+    '****************************************************************************************************************************
+    '                    HELP
+    '****************************************************************************************************************************
+    Arq = "F:\Integrado\Help\" + Mid(Me.Name, 4) + ".Pdf"
+    If Not (ArquivExiste(Arq)) Then
+        On Error GoTo ExitBoton
+        For A = 1 To 30
+            Txt = TlbOpcoes.Buttons(A).Caption
+        Next A
+ExitBoton:
+        On Error GoTo 0
+        TlbOpcoes.Buttons(A - 2).Visible = False
+        TlbOpcoes.Buttons(A - 1).Visible = False
+    End If
+    '****************************************************************************************************************************
+    Opcao = ""
+    MensStatusBar ""
+    CmdAtualizar.Visible = False
+    TlbOpcoes.Buttons(1).Enabled = True
+    TlbOpcoes.Buttons(2).Enabled = True
+    TlbOpcoes.Buttons(3).Enabled = True
+    TlbOpcoes.Buttons(4).Enabled = True
+    TlbOpcoes.Buttons(5).Enabled = True
+    TlbOpcoes.Buttons(6).Enabled = True
+    TlbOpcoes.Buttons(7).Enabled = True
+    TlbOpcoes.Buttons(8).Enabled = True
+    TlbOpcoes.Buttons(10).Enabled = True
+    Gravar.Caption = ""
+    Gravar.Visible = True
+    Gravar.Enabled = False
+    Gravar.Enabled = False
+    Primeiro.Visible = False
+    Anterior.Visible = False
+    Proximo.Visible = False
+    Ultimo.Visible = False
+    Navega.Visible = False
+    OptClassificacao.Visible = False
+    OptDescricao.Visible = False
+    OptClassificacao.Value = False
+    OptDescricao.Value = False
+    Limpa_Campos
+    Desativa_Campos
+End Sub
+Private Sub Desativa_Botao()
+    TlbOpcoes.Buttons(1).Enabled = False
+    TlbOpcoes.Buttons(2).Enabled = False
+    TlbOpcoes.Buttons(3).Enabled = False
+    TlbOpcoes.Buttons(4).Enabled = False
+    TlbOpcoes.Buttons(5).Enabled = False
+    TlbOpcoes.Buttons(6).Enabled = False
+    TlbOpcoes.Buttons(7).Enabled = False
+    TlbOpcoes.Buttons(8).Enabled = False
+    TlbOpcoes.Buttons(10).Enabled = False
+    Ativa_Campos
+    Limpa_Campos
+End Sub
+Private Sub Ativa_Campos()
+    TxtClassificacao.Enabled = True
+    TxtDescricao.Enabled = True
+    TxtInicial.Enabled = True
+    TxtFinal.Enabled = True
+    TxtOrdem.Enabled = True
+    TxtTipo.Enabled = True
+    TxtSuperior.Enabled = True
+    TxtNivel.Enabled = True
+    TxtNatureza.Enabled = True
+    TxtObservacao.Enabled = True
+End Sub
+Private Sub Desativa_Campos()
+    TxtClassificacao.Enabled = False
+    TxtDescricao.Enabled = False
+    TxtInicial.Enabled = False
+    TxtFinal.Enabled = False
+    TxtOrdem.Enabled = False
+    TxtTipo.Enabled = False
+    TxtSuperior.Enabled = False
+    TxtNivel.Enabled = False
+    TxtNatureza.Enabled = False
+    TxtObservacao.Enabled = False
+End Sub
+Private Sub Ler_Tabela()
+    If TblContSpedEcfPlano.EOF Or TblContSpedEcfPlano.BOF Then Exit Sub
+    Limpa_Campos
+    SQL = "SELECT * FROM ContSpedEcfPlano WHERE Classificacao = " + MSqlStr(TblContSpedEcfPlano("Classificacao"))
+    Set TblContSpedEcfPlanoAux = AbreTabela.SqlSELECT(SQL)
+    SQL = "SELECT * FROM ContSpedEcfPlanoObs WHERE Classificacao = " + MSqlStr(TblContSpedEcfPlano("Classificacao"))
+    Set TblContSpedEcfPlanoObsAux = AbreTabela.SqlSELECT(SQL)
+    If Not (IsNull(TblContSpedEcfPlanoAux("Classificacao"))) Then TxtClassificacao = Trim(TblContSpedEcfPlanoAux("Classificacao")) Else TxtClassificacao = ""
+    If Not (IsNull(TblContSpedEcfPlanoAux("Descricao"))) Then TxtDescricao = Trim(TblContSpedEcfPlanoAux("Descricao")) Else TxtDescricao = ""
+    If Not (IsNull(TblContSpedEcfPlanoAux("Inicial"))) Then TxtInicial = Trim(TblContSpedEcfPlanoAux("Inicial")) Else TxtInicial = ""
+    If Not (IsNull(TblContSpedEcfPlanoAux("Final"))) Then TxtFinal = Trim(TblContSpedEcfPlanoAux("Final")) Else TxtFinal = ""
+    If Not (IsNull(TblContSpedEcfPlanoAux("Ordem"))) Then TxtOrdem = Trim(TblContSpedEcfPlanoAux("Ordem")) Else TxtOrdem = ""
+    If Not (IsNull(TblContSpedEcfPlanoAux("Tipo"))) Then TxtTipo = Trim(TblContSpedEcfPlanoAux("Tipo")) Else TxtTipo = ""
+    If Not (IsNull(TblContSpedEcfPlanoAux("Superior"))) Then TxtSuperior = Trim(TblContSpedEcfPlanoAux("Superior")) Else TxtSuperior = ""
+    If Not (IsNull(TblContSpedEcfPlanoAux("Nivel"))) Then TxtNivel = Trim(TblContSpedEcfPlanoAux("Nivel")) Else TxtNivel = ""
+    If Not (IsNull(TblContSpedEcfPlanoAux("Natureza"))) Then TxtNatureza = Trim(TblContSpedEcfPlanoAux("Natureza")) Else TxtNatureza = ""
+    If Not (TblContSpedEcfPlanoObsAux.EOF) Then
+        If Not (IsNull(TblContSpedEcfPlanoObsAux("Observacao"))) Then TxtObservacao = Trim(TblContSpedEcfPlanoObsAux("Observacao")) Else TxtObservacao = ""
+    Else
+        TxtObservacao = ""
+    End If
+    Classificacao = TxtClassificacao
+    DispLblNavegacao
+End Sub
+Private Sub DispLblNavegacao()
+    If TxtClassificacao <> "" Then
+        LblNavegacao = TxtClassificacao + " " + TxtDescricao
+        LblNavegacao.Visible = True
+    End If
+End Sub
+Private Sub CmdOkEfetivar_Click()
+    If TxtClassificacao = "" Then Exit Sub
+    Botao_Gravar
+    ' If Opcao = "I" Or Opcao = "A" Then
+    '    Gravar_Tabela
+    ' End If
+    'If Opcao = "I" Then
+    '    Opcao = "A"
+    '    Gravar.Caption = "&Alterar"
+    'End If
+End Sub
+Private Sub Gravar_Tabela()
+    '****************************************************************************************************************************
+    Arquivo.BeginTrans
+    '****************************************************************************************************************************
+    Dim Cpo(99) As String
+    Dim CpoDad As String
+    Dim CpoMas(99) As String
+    Dim CpoTxt(99) As String
+    Dim CpoOk As Boolean
+    NCpo = 0
+    NCpo = NCpo + 1: Cpo(NCpo) = "Classificacao": CpoTxt(NCpo) = TxtClassificacao: CpoMas(NCpo) = "A19"
+    NCpo = NCpo + 1: Cpo(NCpo) = "Descricao": CpoTxt(NCpo) = TxtDescricao: CpoMas(NCpo) = "A150"
+    NCpo = NCpo + 1: Cpo(NCpo) = "Inicial": CpoTxt(NCpo) = TxtInicial: CpoMas(NCpo) = "##/##/####"
+    NCpo = NCpo + 1: Cpo(NCpo) = "Final": CpoTxt(NCpo) = TxtFinal: CpoMas(NCpo) = "##/##/####"
+    NCpo = NCpo + 1: Cpo(NCpo) = "Ordem": CpoTxt(NCpo) = TxtOrdem: CpoMas(NCpo) = "999#"
+    NCpo = NCpo + 1: Cpo(NCpo) = "Tipo": CpoTxt(NCpo) = TxtTipo: CpoMas(NCpo) = "A1"
+    NCpo = NCpo + 1: Cpo(NCpo) = "Superior": CpoTxt(NCpo) = TxtSuperior: CpoMas(NCpo) = "A19"
+    NCpo = NCpo + 1: Cpo(NCpo) = "Nivel": CpoTxt(NCpo) = TxtNivel: CpoMas(NCpo) = "#"
+    NCpo = NCpo + 1: Cpo(NCpo) = "Natureza": CpoTxt(NCpo) = TxtNatureza: CpoMas(NCpo) = "##"
+    If Opcao = "E" Then
+        Screen.MousePointer = vbHourglass
+        SQL = "DELETE ContSpedEcfPlanoObs WHERE Classificacao = " + MSqlStr(TxtClassificacao)
+        On Error GoTo Integridade
+        AbreTabela.SqlSELECT (SQL)
+        '****************************************************************************************************************************
+        SQL = "DELETE ContSpedEcfPlano WHERE Classificacao = " + MSqlStr(TxtClassificacao)
+        On Error GoTo Integridade
+        AbreTabela.SqlSELECT (SQL)
+        Screen.MousePointer = 0
+        GoTo ExitSub
+    End If
+    If Opcao = "I" Then
+        Screen.MousePointer = vbHourglass
+        SQL = "INSERT INTO ContSpedEcfPlano(" + Chr(13)
+        CpoOk = False
+        For A = 1 To NCpo
+            If Trim(CpoTxt(A)) <> "" Then
+                If CpoOk = True Then SQL = SQL + " , " + Chr(13)
+                CpoOk = True
+                SQL = SQL + Cpo(A)
+            End If
+        Next A
+        SQL = SQL + " )" + Chr(13)
+        SQL = SQL + "VALUES( " + Chr(13)
+        CpoOk = False
+        For A = 1 To NCpo
+            If Trim(CpoTxt(A)) <> "" Then
+                If CpoOk = True Then SQL = SQL + " , " + Chr(13)
+                CpoOk = True
+                If Not (Left(CpoMas(A), 1) = "A" Or CpoMas(A) = "##/##/####") Then
+                    SQL = SQL + MSqlStr(MFormat(CpoTxt(A), CpoMas(A)))
+                End If
+                If Left(CpoMas(A), 1) = "A" Then
+                    SQL = SQL + MSqlStr(Left(CpoTxt(A), Val(Mid(CpoMas(A), 2))))
+                End If
+                If CpoMas(A) = "##/##/####" Then
+                    SQL = SQL + MSqlDat(MFormatDH(CpoTxt(A), CpoMas(A), False))
+                End If
+            End If
+        Next A
+        SQL = SQL + " )" + Chr(13)
+        AbreTabela.SqlSELECT (SQL)
+        '****************************************************************************************************************************
+        SQL = " INSERT INTO ContSpedEcfPlanoObs (Classificacao,Observacao,Sequencia)" + Chr(13)
+        SQL = SQL + " VALUES (" + Chr(13)
+        SQL = SQL + MSqlStr(TxtClassificacao) + "," + Chr(13)
+        SQL = SQL + MSqlStr(TxtObservacao) + "," + Chr(13)
+        SQL = SQL + MSqlStr("0001") + ")"
+        AbreTabela.SqlSELECT (SQL)
+        '****************************************************************************************************************************
+        Screen.MousePointer = 0
+        GoTo ExitSub
+    End If
+    If Opcao <> "I" Then
+        Screen.MousePointer = vbHourglass
+        SQL = "UPDATE ContSpedEcfPlano SET " + Chr(13)
+        For A = 1 To NCpo
+            If Trim(CpoTxt(A)) <> "" Then
+                If Not (Left(CpoMas(A), 1) = "A" Or CpoMas(A) = "##/##/####") Then
+                    CpoDad = MSqlStr(MFormat(CpoTxt(A), CpoMas(A)))
+                End If
+                If Left(CpoMas(A), 1) = "A" Then
+                    CpoDad = MSqlStr(Trim(Left(CpoTxt(A), Val(Mid(CpoMas(A), 2)))))
+                End If
+                If CpoMas(A) = "##/##/####" Then
+                    CpoDad = MSqlDat(MFormatDH(CpoTxt(A), CpoMas(A), False))
+                End If
+                If A <> NCpo Then
+                    SQL = SQL + Cpo(A) + " = " + CpoDad + " ," + Chr(13)
+                Else
+                    SQL = SQL + Cpo(A) + " = " + CpoDad
+                End If
+            Else
+                If A <> NCpo Then
+                    SQL = SQL + Cpo(A) + " = NULL , " + Chr(13)
+                Else
+                    SQL = SQL + Cpo(A) + " = NULL"
+                End If
+            End If
+        Next A
+        SQL = SQL + Chr(13) + "WHERE Classificacao = " + MSqlStr(Classificacao)
+        AbreTabela.SqlSELECT (SQL)
+        '****************************************************************************************************************************
+        SQL = " UPDATE ContSpedEcfPlanoObs SET " + Chr(13)
+        SQL = SQL + " Observacao = " + MSqlStr(TxtObservacao) + Chr(13)
+        SQL = SQL + " WHERE Classificacao = " + MSqlStr(Classificacao)
+        AbreTabela.SqlSELECT (SQL)
+        '****************************************************************************************************************************
+        Screen.MousePointer = 0
+    End If
+    GoTo ExitSub
+Integridade:
+    If Left(Err.Description, 9) = "ORA-02292" Then
+        MsErr = UCase(CStr(Mid(Err.Description, 11)))
+        Ms = Mid(MsErr, InStr(MsErr, "("))
+        MsgBox Ms, vbCritical, "Atenção!"
+        Screen.MousePointer = 0
+        Exit Sub
+    End If
+    On Error GoTo 0
+ExitSub:
+    '****************************************************************************************************************************
+    Arquivo.CommitTrans
+    '****************************************************************************************************************************
+End Sub
+Private Sub Limpa_Campos()
+    If TxtClassificacao = "" Then Exit Sub
+    FocoPoint = False
+    TxtClassificacao = ""
+    TxtDescricao = ""
+    TxtInicial = ""
+    TxtFinal = ""
+    TxtOrdem = ""
+    TxtTipo = ""
+    TxtSuperior = ""
+    TxtNivel = ""
+    TxtNatureza = ""
+    TxtObservacao = ""
+    LblNavegacao.Visible = False
+    LblNavegacao.Caption = ""
+    FocoPoint = False
+    TxtClassificacao.BackColor = &H80000005
+End Sub
+Private Sub Botao_Gravar()
+        '************************************************************************************************************************
+        'If TxtClassificacao  = "" Then TxtClassificacao.SetFocus : Exit Sub
+        'If TxtDescricao  = "" Then TxtDescricao.SetFocus : Exit Sub
+        'If TxtInicial  = "" Then TxtInicial.SetFocus : Exit Sub
+        'If TxtFinal  = "" Then TxtFinal.SetFocus : Exit Sub
+        'If TxtOrdem  = "" Then TxtOrdem.SetFocus : Exit Sub
+        'If TxtTipo  = "" Then TxtTipo.SetFocus : Exit Sub
+        'If TxtSuperior  = "" Then TxtSuperior.SetFocus : Exit Sub
+        'If TxtNivel  = "" Then TxtNivel.SetFocus : Exit Sub
+        'If TxtNatureza  = "" Then TxtNatureza.SetFocus : Exit Sub
+        'If TxtObservacao  = "" Then TxtObservacao.SetFocus : Exit Sub
+        '************************************************************************************************************************
+        If Opcao <> "C" Then
+            Gravar.Enabled = True
+            Gravar.SetFocus
+        End If
+End Sub
+Private Sub TlbOpcoes_ButtonClick(ByVal Button As MSComctlLib.Button)
+    '****************************************************************************************************************************
+    CmdOkEfetivar.Visible = False
+    '****************************************************************************************************************************
+    If Button.Key = "CmdIncluir" Then
+        Opcao = "I"
+        Desativa_Botao
+        Gravar.Caption = "&Incluir"
+        Gravar.Enabled = False
+        '************************************************************************************************************************
+        CmdOkEfetivar.Visible = True
+        '************************************************************************************************************************
+        DoEvents
+        TxtClassificacao.SetFocus
+        Exit Sub
+    End If
+    If Button.Key = "CmdExcluir" Then
+        Opcao = "E"
+        Desativa_Botao
+        Gravar.Caption = "&Excluir"
+        Gravar.Enabled = False
+        DoEvents
+        TxtClassificacao.SetFocus
+        Exit Sub
+    End If
+    If Button.Key = "CmdAlterar" Then
+        Opcao = "A"
+        Desativa_Botao
+        Gravar.Caption = "&Alterar"
+        Gravar.Enabled = False
+        '************************************************************************************************************************
+        CmdOkEfetivar.Visible = True
+        '************************************************************************************************************************
+        DoEvents
+        TxtClassificacao.SetFocus
+        Exit Sub
+    End If
+    If Button.Key = "CmdVerificar" Then
+        Opcao = "V"
+        Desativa_Botao
+        Gravar.Caption = "&Ok"
+        Gravar.Enabled = False
+        DoEvents
+        TxtClassificacao.SetFocus
+        Exit Sub
+    End If
+    If Button.Key = "CmdConsultar" Then
+        CmdAtualizar.Visible = True
+        Opcao = "C"
+        Desativa_Botao
+        Gravar.Visible = False
+        Primeiro.Visible = True
+        Anterior.Visible = True
+        Proximo.Visible = True
+        Ultimo.Visible = True
+        OptClassificacao.Visible = True
+        OptDescricao.Visible = True
+        Navega.Visible = True
+        DoEvents
+        OptClassificacao.SetFocus
+        Exit Sub
+    End If
+    If Button.Key = "CmdListar" Then
+        Screen.MousePointer = vbHourglass
+        '********************************************************************************************************************
+        SQL = " DROP TABLE " + "T" + UsuarioCodigo + "_ContSpedEcfPlanoRel"
+        AbreTabela.SqlSELECT (SQL)
+        '********************************************************************************************************************
+        SQL = " CREATE TABLE " + "T" + UsuarioCodigo + "_ContSpedEcfPlanoRel AS" + Chr(13)
+        SQL = SQL + " SELECT * FROM ContSpedEcfPlano"
+        AbreTabela.SqlSELECT (SQL)
+        '********************************************************************************************************************
+        SQL = " ALTER TABLE " + "T" + UsuarioCodigo + "_ContSpedEcfPlanoRel       ADD (Empresa      VARCHAR2(2))"
+        AbreTabela.SqlSELECT (SQL)
+        '********************************************************************************************************************
+        SQL = " UPDATE " + "T" + UsuarioCodigo + "_ContSpedEcfPlanoRel SET Empresa = " + MSqlStr(TblWorkEmp("Empresa"))
+        AbreTabela.SqlSELECT (SQL)
+        '********************************************************************************************************************
+        Imprimir.Connect = ";UID=" + UsuarioOracle + ";pwd=" + SenhaOracle
+        Imprimir.ReportFileName = CaminhoRelatorio + "ContSpedEcfPlano.Rpt"
+        If Not (ArquivExiste(Imprimir.ReportFileName)) Then Screen.MousePointer = 0: Me.Hide: MsgBox "NÃO EXISTE O RELATÓRIO" + Chr(13) + Chr(13) + UCase(Imprimir.ReportFileName), vbExclamation, "Atenção !!!": Me.Show: Exit Sub
+        Imprimir.WindowTitle = "Relatório de Cadastro de ContSpedEcfPlano"
+        Imprimir.Action = 1
+        Screen.MousePointer = 0
+        Exit Sub
+    End If
+    If Button.Key = "CmdExcel" Then
+       ImportarCsv
+    End If
+    If Button.Key = "CmdGrid" Then
+        FrmGridContSpedEcfPlano.Show
+    End If
+    If Button.Key = "CmdSair" Then
+        Unload Me
+        Exit Sub
+    End If
+    If Button.Key = "CmdSobre" Then
+        HelpPdf = "F:\Integrado\Help\" + Mid(Me.Name, 4) + ".Pdf"
+        ViewPdf (HelpPdf)
+        Exit Sub
+    End If
+End Sub
+Private Sub CmdAtualizar_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    FocoPoint = True
+End Sub
+Private Sub CmdAtualizar_Click()
+    Msg = MsgBox("Deseja validar suas alterações feitas nesta consulta ???", vbQuestion + vbYesNo, "Atenção!")
+    If Msg = vbYes Then
+        If Classificacao <> TxtClassificacao Then
+            SQL = "SELECT Classificacao FROM CadContSpedEcfPlano WHERE Classificacao = " + MSqlStr(TxtClassificacao)
+            Set TblContSpedEcfPlano = AbreTabela.SqlSELECT(SQL)
+            If Not (TblContSpedEcfPlano.EOF) Then
+                MsgBox "Já Cadastrado", vbInformation, "Atenção!!!"
+                TxtClassificacao.SetFocus
+                Exit Sub
+            End If
+            Msg = MsgBox("Será feita a alteração em uma CHAVE PRIMÁRIA que" + Chr(13) + "PODERÁ INTERFERIR nos RELACIONAMENTOS do Sistema ..." + Chr(13) + Chr(13) + "Deseja validar mesmo assim  ???", vbQuestion + vbYesNo + vbDefaultButton2, "Atenção!")
+            If Msg = vbNo Then
+                Proximo.SetFocus
+                Exit Sub
+            End If
+        End If
+        Gravar_Tabela
+    End If
+    'OptClassificacao_Click
+    'Proximo.SetFocus
+    Exit Sub
+End Sub
+Private Sub Gravar_Click()
+    If Opcao = "V" Then
+        Limpa_Campos
+        GoTo 10
+    End If
+    Gravar_Tabela
+    '****************************************************************************************************************************
+    'Desmarcar para Manter os Dados na Inclusão
+    'If Opcao <> "I" Then
+    Limpa_Campos
+    'End If
+    '****************************************************************************************************************************
+10
+    Gravar.Enabled = False
+    TxtClassificacao.SetFocus
+End Sub
+Private Sub Gravar_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        If Opcao <> "I" Then
+            Limpa_Campos
+        End If
+        Ativa_Botao
+        Exit Sub
+    End If
+End Sub
+Private Sub Primeiro_Click()
+    TblContSpedEcfPlano.MoveFirst
+    Ler_Tabela
+    Navega.Value = 0
+End Sub
+Private Sub Primeiro_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+End Sub
+Private Sub Anterior_Click()
+    If TblContSpedEcfPlano.BOF Then Exit Sub
+    TblContSpedEcfPlano.MovePrevious
+    If TblContSpedEcfPlano.BOF Then Exit Sub
+    Ler_Tabela
+    NavegaPosicao -1
+End Sub
+Private Sub Anterior_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+End Sub
+Private Sub Proximo_Click()
+    If TblContSpedEcfPlano.EOF Then Exit Sub
+    TblContSpedEcfPlano.MoveNext
+    If TblContSpedEcfPlano.EOF Then Exit Sub
+    Ler_Tabela
+    NavegaPosicao 1
+End Sub
+Private Sub Proximo_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+End Sub
+Private Sub Ultimo_Click()
+    On Error Resume Next
+    TblContSpedEcfPlano.MoveLast
+    Ler_Tabela
+    Navega.Value = Navega.Max
+End Sub
+Private Sub Ultimo_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+End Sub
+Private Sub NavegaPosicao(Optional Valor As Integer = 0)
+    On Error Resume Next
+    If Navega.Value + Valor >= 0 Or Navega.Value + Valor <= Navega.Max Then
+        Navega.SelStart = Navega.Value + Valor
+    End If
+    On Error Resume Next
+    Navega.SelStart = TblContSpedEcfPlano.AbsolutePosition
+End Sub
+Private Sub Navega_Change()
+    NavegaPosicao
+End Sub
+Private Sub Navega_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+End Sub
+Private Sub Navega_Scroll()
+    TblContSpedEcfPlano.MoveFirst
+    TblContSpedEcfPlano.Move CLng(Navega.SelStart) - 1
+    Ler_Tabela
+End Sub
+Private Sub OptClassificacao_Click()
+    Screen.MousePointer = vbHourglass
+    Limpa_Campos
+    On Error Resume Next
+    Navega.Min = 0
+    SQL = "SELECT Count(*) FROM ContSpedEcfPlano"
+    Set TblCons = AbreTabela.SqlSELECT(SQL)
+    If Not IsNull(TblCons(0)) Then
+        Navega.Max = TblCons(0)
+    Else
+        Navega.Max = 1
+    End If
+    Set TblCons = Nothing
+    '****************************************************************************************************************************
+    SQL = "SELECT Classificacao FROM ContSpedEcfPlano"
+    SQL = SQL + " ORDER BY Classificacao"
+    Set TblContSpedEcfPlano = AbreTabela.SqlSELECT(SQL)
+    TblContSpedEcfPlano.MoveFirst
+    Screen.MousePointer = 0
+    Ler_Tabela
+    Navega.Value = 0
+    Proximo.SetFocus
+End Sub
+Private Sub OptClassificacao_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+End Sub
+Private Sub OptDescricao_Click()
+    Screen.MousePointer = vbHourglass
+    Limpa_Campos
+    On Error Resume Next
+    Navega.Min = 0
+    SQL = "SELECT Count(*) FROM ContSpedEcfPlano"
+    Set TblCons = AbreTabela.SqlSELECT(SQL)
+    If Not IsNull(TblCons(0)) Then
+        Navega.Max = TblCons(0)
+    Else
+        Navega.Max = 1
+    End If
+    Set TblCons = Nothing
+    '****************************************************************************************************************************
+    SQL = "SELECT Classificacao FROM ContSpedEcfPlano"
+    SQL = SQL + " ORDER BY Descricao"
+    Set TblContSpedEcfPlano = AbreTabela.SqlSELECT(SQL)
+    TblContSpedEcfPlano.MoveFirst
+    Screen.MousePointer = 0
+    Ler_Tabela
+    Navega.Value = 0
+    Proximo.SetFocus
+End Sub
+Private Sub OptDescricao_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+End Sub
+Private Sub TxtClassificacao_GotFocus()
+    MensStatusBar "[F1]-Grid"
+    TxtClassificacao.SelStart = 0
+    TxtClassificacao.SelLength = Len(TxtClassificacao)
+    TxtClassificacao.BackColor = &H80000016
+End Sub
+Private Sub TxtClassificacao_KeyDown(KeyCode As Integer, Shift As Integer)
+    If KeyCode = vbKeyF1 Or KeyCode = vbKeyF9 Then
+        TxtClassificacao = ""
+        FocoPoint = True
+        FGrid = True
+        Set Foco = Me.TxtClassificacao
+        FrmGridContSpedEcfPlano.Show
+    End If
+    If KeyCode = vbKeyUp Then Sendkeys "+{TAB}"
+    If KeyCode = vbKeyDown Then Sendkeys "{TAB}"
+End Sub
+Private Sub TxtClassificacao_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+    KeyAscii = Asc(UCase(Chr(KeyAscii)))
+    If KeyAscii = 8 Then Exit Sub
+    If KeyAscii = 13 Then
+        KeyAscii = 0
+        If TxtClassificacao = "" Then
+            Limpa_Campos
+            Ativa_Botao
+            Exit Sub
+        End If
+        Sendkeys "{TAB}"
+        Exit Sub
+    End If
+    If KeyAscii = Asc("'") Then KeyAscii = 0: Exit Sub
+    If KeyAscii = Asc(",") Then KeyAscii = Asc("."): Exit Sub
+    If KeyAscii = Asc(".") Then Exit Sub
+    If KeyAscii < Asc("0") Or KeyAscii > Asc("9") Then KeyAscii = 0: Exit Sub
+End Sub
+Private Sub TxtClassificacao_LostFocus()
+    TxtClassificacao.BackColor = &H80000005
+    If TxtClassificacao = "" Then Exit Sub
+    MensStatusBar ""
+    If Opcao = "C" Then
+        Exit Sub
+    End If
+    DispLblNavegacao
+    SQL = "SELECT Classificacao FROM ContSpedEcfPlano WHERE Classificacao = " + MSqlStr(TxtClassificacao)
+    Set TblContSpedEcfPlano = AbreTabela.SqlSELECT(SQL)
+    If Not (TblContSpedEcfPlano.EOF) Then
+        If Opcao = "I" Then
+            Ler_Tabela
+            MsgBox "Já Cadastrado", vbInformation, "Atenção!!!"
+            Limpa_Campos
+            TxtClassificacao.SetFocus
+            Exit Sub
+        End If
+        If Opcao = "V" Then
+            Ler_Tabela
+            Gravar.Enabled = True
+            Gravar.SetFocus
+            Exit Sub
+        End If
+        If Opcao = "A" Then Ler_Tabela: Exit Sub
+        If Opcao = "E" Then Ler_Tabela: Gravar.Enabled = True: Gravar.SetFocus: Exit Sub
+        If Opcao = "C" Then Ler_Tabela: Proximo.SetFocus: Exit Sub
+    Else
+        If Opcao = "A" Or Opcao = "E" Or Opcao = "V" Then
+            MsgBox "Não Cadastrado", vbInformation, "Atenção!!!"
+            TxtClassificacao.SetFocus
+            Exit Sub
+        End If
+    End If
+End Sub
+Private Sub TxtDescricao_GotFocus()
+    TxtDescricao.SelStart = 0
+    TxtDescricao.SelLength = Len(TxtDescricao)
+    TxtDescricao.BackColor = &H80000016
+End Sub
+Private Sub TxtDescricao_KeyDown(KeyCode As Integer, Shift As Integer)
+    If KeyCode = vbKeyUp Then Sendkeys "+{TAB}"
+    If KeyCode = vbKeyDown Then Sendkeys "{TAB}"
+End Sub
+Private Sub TxtDescricao_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+    KeyAscii = Asc(UCase(Chr(KeyAscii)))
+    If KeyAscii = 8 Then Exit Sub
+    If KeyAscii = 13 Then
+        KeyAscii = 0
+        Sendkeys "{TAB}"
+        Exit Sub
+    End If
+    If KeyAscii = Asc("'") Then KeyAscii = 0: Exit Sub
+End Sub
+Private Sub TxtDescricao_LostFocus()
+    TxtDescricao.BackColor = &H80000005
+    DispLblNavegacao
+End Sub
+Private Sub TxtInicial_GotFocus()
+    If TxtClassificacao <> "" And (TxtInicial = "" Or Val(TxtInicial) = 0) Then
+        TxtInicial = CStr(TblWorkEmp("Data"))
+    End If
+    TxtInicial.SelStart = 0
+    TxtInicial.SelLength = Len(TxtInicial)
+    TxtInicial.BackColor = &H80000016
+End Sub
+Private Sub TxtInicial_KeyDown(KeyCode As Integer, Shift As Integer)
+    If KeyCode = vbKeyUp Then Sendkeys "+{TAB}"
+    If KeyCode = vbKeyDown Then Sendkeys "{TAB}"
+End Sub
+Private Sub TxtInicial_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+    KeyAscii = Asc(UCase(Chr(KeyAscii)))
+    If KeyAscii = Asc(".") Then KeyAscii = Asc(","): Exit Sub
+    If KeyAscii = Asc("/") Or KeyAscii = Asc("/") Then Exit Sub
+    If KeyAscii = 8 Then Exit Sub
+    If KeyAscii = 13 Then
+        KeyAscii = 0
+        Sendkeys "{TAB}"
+        Exit Sub
+    End If
+    If KeyAscii < Asc("0") Or KeyAscii > Asc("9") Then KeyAscii = 0: Exit Sub
+End Sub
+Private Sub TxtInicial_LostFocus()
+    TxtInicial.BackColor = &H80000005
+    If Len(TxtInicial) <> 0 Then
+        Set Foco = Me.TxtInicial
+        TxtInicial = MFormat(TxtInicial, "##/##/####")
+    End If
+End Sub
+Private Sub TxtFinal_GotFocus()
+    If TxtClassificacao <> "" And (TxtFinal = "" Or Val(TxtFinal) = 0) Then
+        TxtFinal = "31/12/2099"
+    End If
+    TxtFinal.SelStart = 0
+    TxtFinal.SelLength = Len(TxtFinal)
+    TxtFinal.BackColor = &H80000016
+End Sub
+Private Sub TxtFinal_KeyDown(KeyCode As Integer, Shift As Integer)
+    If KeyCode = vbKeyUp Then Sendkeys "+{TAB}"
+    If KeyCode = vbKeyDown Then Sendkeys "{TAB}"
+End Sub
+Private Sub TxtFinal_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+    KeyAscii = Asc(UCase(Chr(KeyAscii)))
+    If KeyAscii = Asc(".") Then KeyAscii = Asc(","): Exit Sub
+    If KeyAscii = Asc("/") Or KeyAscii = Asc("/") Then Exit Sub
+    If KeyAscii = 8 Then Exit Sub
+    If KeyAscii = 13 Then
+        KeyAscii = 0
+        Sendkeys "{TAB}"
+        Exit Sub
+    End If
+    If KeyAscii < Asc("0") Or KeyAscii > Asc("9") Then KeyAscii = 0: Exit Sub
+End Sub
+Private Sub TxtFinal_LostFocus()
+    TxtFinal.BackColor = &H80000005
+    If Len(TxtFinal) <> 0 Then
+        Set Foco = Me.TxtFinal
+        If TxtFinal = "31/12/2099" Then Exit Sub
+        TxtFinal = MFormat(TxtFinal, "##/##/####")
+    End If
+End Sub
+Private Sub TxtOrdem_GotFocus()
+    TxtOrdem.SelStart = 0
+    TxtOrdem.SelLength = Len(TxtOrdem)
+    TxtOrdem.BackColor = &H80000016
+End Sub
+Private Sub TxtOrdem_KeyDown(KeyCode As Integer, Shift As Integer)
+    If KeyCode = vbKeyUp Then Sendkeys "+{TAB}"
+    If KeyCode = vbKeyDown Then Sendkeys "{TAB}"
+End Sub
+Private Sub TxtOrdem_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+    KeyAscii = Asc(UCase(Chr(KeyAscii)))
+    If KeyAscii = 8 Then Exit Sub
+    If KeyAscii = 13 Then
+        KeyAscii = 0
+        Sendkeys "{TAB}"
+        Exit Sub
+    End If
+    If KeyAscii < Asc("0") Or KeyAscii > Asc("9") Then KeyAscii = 0: Exit Sub
+End Sub
+Private Sub TxtOrdem_LostFocus()
+    TxtOrdem.BackColor = &H80000005
+    TxtOrdem = PFormat(TxtOrdem, "999#")
+End Sub
+Private Sub TxtTipo_GotFocus()
+    TxtTipo.SelStart = 0
+    TxtTipo.SelLength = Len(TxtTipo)
+    TxtTipo.BackColor = &H80000016
+End Sub
+Private Sub TxtTipo_KeyDown(KeyCode As Integer, Shift As Integer)
+    If KeyCode = vbKeyUp Then Sendkeys "+{TAB}"
+    If KeyCode = vbKeyDown Then Sendkeys "{TAB}"
+End Sub
+Private Sub TxtTipo_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+    KeyAscii = Asc(UCase(Chr(KeyAscii)))
+    If KeyAscii = 8 Then Exit Sub
+    If KeyAscii = 13 Then
+        KeyAscii = 0
+        Sendkeys "{TAB}"
+        Exit Sub
+    End If
+    If Not (KeyAscii = Asc("S") Or KeyAscii = Asc("A")) Then KeyAscii = 0: Exit Sub
+End Sub
+Private Sub TxtTipo_LostFocus()
+    TxtTipo.BackColor = &H80000005
+End Sub
+Private Sub TxtSuperior_GotFocus()
+    TxtSuperior.SelStart = 0
+    TxtSuperior.SelLength = Len(TxtSuperior)
+    TxtSuperior.BackColor = &H80000016
+End Sub
+Private Sub TxtSuperior_KeyDown(KeyCode As Integer, Shift As Integer)
+    If KeyCode = vbKeyUp Then Sendkeys "+{TAB}"
+    If KeyCode = vbKeyDown Then Sendkeys "{TAB}"
+End Sub
+Private Sub TxtSuperior_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+    KeyAscii = Asc(UCase(Chr(KeyAscii)))
+    If KeyAscii = 8 Then Exit Sub
+    If KeyAscii = 13 Then
+        KeyAscii = 0
+        Sendkeys "{TAB}"
+        Exit Sub
+    End If
+    If KeyAscii = Asc(".") Then Exit Sub
+    If KeyAscii < Asc("0") Or KeyAscii > Asc("9") Then KeyAscii = 0: Exit Sub
+End Sub
+Private Sub TxtSuperior_LostFocus()
+    TxtSuperior.BackColor = &H80000005
+    If TxtSuperior <> "" Then
+       SQL = "SELECT * FROM ContSpedEcfPlano WHERE Classificacao = " + MSqlStr(TxtSuperior)
+       Set TblContSpedEcfPlano = AbreTabela.SqlSELECT(SQL)
+       If Not (TblContSpedEcfPlano.EOF) Then
+          MsgBox TblContSpedEcfPlano("Descricao"), vbInformation, "Atenção!!!"
+       Else
+          MsgBox "Não Cadastrado", vbInformation, "Atenção!!!"
+          TxtSuperior.SetFocus
+          Exit Sub
+       End If
+       Set TblContSpedEcfPlano = Nothing
+    End If
+End Sub
+Private Sub TxtNivel_GotFocus()
+    TxtNivel.SelStart = 0
+    TxtNivel.SelLength = Len(TxtNivel)
+    TxtNivel.BackColor = &H80000016
+End Sub
+Private Sub TxtNivel_KeyDown(KeyCode As Integer, Shift As Integer)
+    If KeyCode = vbKeyUp Then Sendkeys "+{TAB}"
+    If KeyCode = vbKeyDown Then Sendkeys "{TAB}"
+End Sub
+Private Sub TxtNivel_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+    KeyAscii = Asc(UCase(Chr(KeyAscii)))
+    If KeyAscii = 8 Then Exit Sub
+    If KeyAscii = 13 Then
+        KeyAscii = 0
+        Sendkeys "{TAB}"
+        Exit Sub
+    End If
+    If KeyAscii < Asc("1") Or KeyAscii > Asc("5") Then KeyAscii = 0: Exit Sub
+End Sub
+Private Sub TxtNivel_LostFocus()
+    TxtNivel.BackColor = &H80000005
+End Sub
+Private Sub TxtNatureza_GotFocus()
+    TxtNatureza.SelStart = 0
+    TxtNatureza.SelLength = Len(TxtNatureza)
+    TxtNatureza.BackColor = &H80000016
+End Sub
+Private Sub TxtNatureza_KeyDown(KeyCode As Integer, Shift As Integer)
+    If KeyCode = vbKeyUp Then Sendkeys "+{TAB}"
+    If KeyCode = vbKeyDown Then Sendkeys "{TAB}"
+End Sub
+Private Sub TxtNatureza_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+    KeyAscii = Asc(UCase(Chr(KeyAscii)))
+    If KeyAscii = 8 Then Exit Sub
+    If KeyAscii = 13 Then
+        KeyAscii = 0
+        Sendkeys "{TAB}"
+        Exit Sub
+    End If
+    If KeyAscii < Asc("0") Or KeyAscii > Asc("4") Then KeyAscii = 0: Exit Sub
+End Sub
+Private Sub TxtNatureza_LostFocus()
+    TxtNatureza.BackColor = &H80000005
+    If TxtNatureza = "" Then Exit Sub
+    If TxtNatureza < "01" Or TxtNatureza > "04" Then
+       TxtNatureza.SetFocus
+    End If
+End Sub
+Private Sub TxtObservacao_GotFocus()
+    TxtObservacao.SelStart = 0
+    TxtObservacao.SelLength = Len(TxtObservacao)
+    TxtObservacao.BackColor = &H80000016
+End Sub
+Private Sub TxtObservacao_KeyDown(KeyCode As Integer, Shift As Integer)
+    If KeyCode = vbKeyUp Then Sendkeys "+{TAB}"
+    If KeyCode = vbKeyDown Then Sendkeys "{TAB}"
+End Sub
+Private Sub TxtObservacao_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        Limpa_Campos
+        Ativa_Botao
+        Exit Sub
+    End If
+  ' KeyAscii = Asc(UCase(Chr(KeyAscii)))
+    If KeyAscii = 8 Then Exit Sub
+    If KeyAscii = 13 Then
+        KeyAscii = 0
+        Sendkeys "{TAB}"
+        Exit Sub
+    End If
+    If KeyAscii = Asc("'") Then KeyAscii = 0: Exit Sub
+End Sub
+Private Sub TxtObservacao_LostFocus()
+    TxtObservacao.BackColor = &H80000005
+    TxtObservacao = MMsn(TxtObservacao, 4)
+End Sub
+Private Sub ImportarCsv()
+    Dim Classificacao As String
+    Dim Descricao As String
+    Dim Inicial As String
+    Dim Final As String
+    Dim Ordem As Variant
+    Dim Tipo As String
+    Dim Superior As String
+    Dim Nivel As String
+    Dim Natureza As String
+    '****************************************************************************************************************************
+    If Not (ArquivExiste("F:\L100.CSV")) Then
+       MsgBox "Arquivo F:\L100.CSV Não Existe", vbExclamation, "Atenção!!!"
+       Exit Sub
+    End If
+    '****************************************************************************************************************************
+    If Not (ArquivExiste("F:\P100.CSV")) Then
+       MsgBox "Arquivo F:\P100.CSV Não Existe", vbExclamation, "Atenção!!!"
+       Exit Sub
+    End If
+    Screen.MousePointer = vbHourglass
+    Titulo = Me.Caption
+    '****************************************************************************************************************************
+    SQL = " DROP TABLE " + "T" + UsuarioCodigo + "_X_SpedEcfTmp"
+    AbreTabela.SqlSELECT (SQL)
+    '****************************************************************************************************************************
+    SQL = " CREATE TABLE " + "T" + UsuarioCodigo + "_X_SpedEcfTmp AS" + Chr(13)
+    SQL = SQL + " SELECT Redutor,SpedEcf FROM ContPlano WHERE Empresa = '01'"
+    AbreTabela.SqlSELECT (SQL)
+    '****************************************************************************************************************************
+    SQL = " UPDATE ContPlano SET SpedEcf = NULL"
+    AbreTabela.SqlSELECT (SQL)
+    '****************************************************************************************************************************
+    SQL = " DELETE ContSpedEcfPlano"
+    AbreTabela.SqlSELECT (SQL)
+    '****************************************************************************************************************************
+    Open "F:\L100.CSV" For Input As #1
+    While Not (EOF(1))
+        Line Input #1, WW
+        
+       'WW = Replace(WW, Chr(150), "-")
+        
+        Classificacao = Replace(MOcor_Busca(WW, 1, ";"), ",", ".")
+        Descricao = Left(UCase(MOcor_Busca(WW, 2, ";")), 150)
+       'Descricao = MChrDos(Descricao)
+       'Descricao = MChrFiltro(Descricao, " ", "z", ".,", False)
+        
+        
+        Inicial = Trim(MOcor_Busca(WW, 3, ";"))
+        Inicial = Left(Inicial, 2) + "/" + Mid(Inicial, 3, 2) + "/" + Right(Inicial, 4)
+        Inicial = Replace(Inicial, "//", "")
+        
+        Final = Trim(MOcor_Busca(WW, 4, ";"))
+        Final = Left(Final, 2) + "/" + Mid(Final, 3, 2) + "/" + Right(Final, 4)
+        Final = Replace(Final, "//", "")
+        
+        Ordem = MOcor_Busca(WW, 5, ";")
+        Tipo = MOcor_Busca(WW, 6, ";")
+        
+        Superior = MOcor_Busca(WW, 7, ";")
+        Nivel = MOcor_Busca(WW, 8, ";")
+        Natureza = MOcor_Busca(WW, 9, ";")
+       
+        If MVal(Classificacao) <> 0 And Descricao <> "" And Tipo <> "" Then
+            SQL = "SELECT Classificacao FROM ContSpedEcfPlano WHERE Classificacao = " + MSqlStr(Classificacao)
+            Set TblCons = AbreTabela.SqlSELECT(SQL)
+            If TblCons.EOF Then
+            
+                Me.Caption = Classificacao + " " + Descricao: DoEvents
+
+                SQL = "INSERT INTO ContSpedEcfPlano (Classificacao,Descricao,Inicial,Final,Ordem,Tipo,Superior,Nivel,Natureza) VALUES ("
+                SQL = SQL + MSqlStr(Classificacao) + "," + Chr(13)
+                SQL = SQL + MSqlStr(Descricao) + "," + Chr(13)
+                SQL = SQL + MSqlDat(Inicial) + "," + Chr(13)
+                SQL = SQL + MSqlDat(Final) + "," + Chr(13)
+                SQL = SQL + MSqlStr(Ordem) + "," + Chr(13)
+                SQL = SQL + MSqlStr(Tipo) + "," + Chr(13)
+                SQL = SQL + MSqlStr(Superior) + "," + Chr(13)
+                SQL = SQL + MSqlStr(Nivel) + "," + Chr(13)
+                SQL = SQL + MSqlStr(Natureza) + ")" + Chr(13)
+                AbreTabela.SqlSELECT (SQL)
+            End If
+        End If
+    Wend
+    Close
+    '****************************************************************************************************************************
+    Open "F:\P100.CSV" For Input As #1
+    While Not (EOF(1))
+        Line Input #1, WW
+        
+       'WW = Replace(WW, Chr(150), "-")
+        
+        Classificacao = Replace(MOcor_Busca(WW, 1, ";"), ",", ".")
+        Descricao = Left(UCase(MOcor_Busca(WW, 2, ";")), 150)
+       'Descricao = MChrDos(Descricao)
+       'Descricao = MChrFiltro(Descricao, " ", "z", ".,", False)
+        
+        Inicial = Trim(MOcor_Busca(WW, 3, ";"))
+        Inicial = Left(Inicial, 2) + "/" + Mid(Inicial, 3, 2) + "/" + Right(Inicial, 4)
+        Inicial = Replace(Inicial, "//", "")
+        
+        Final = Trim(MOcor_Busca(WW, 4, ";"))
+        Final = Left(Final, 2) + "/" + Mid(Final, 3, 2) + "/" + Right(Final, 4)
+        Final = Replace(Final, "//", "")
+        
+        Ordem = MOcor_Busca(WW, 5, ";")
+        Tipo = MOcor_Busca(WW, 6, ";")
+        
+        Superior = MOcor_Busca(WW, 7, ";")
+        Nivel = MOcor_Busca(WW, 8, ";")
+        Natureza = MOcor_Busca(WW, 9, ";")
+       
+       
+        If MVal(Classificacao) <> 0 And Descricao <> "" And Tipo <> "" Then
+            SQL = "SELECT Classificacao FROM ContSpedEcfPlano WHERE Classificacao = " + MSqlStr(Classificacao)
+            Set TblCons = AbreTabela.SqlSELECT(SQL)
+            If TblCons.EOF Then
+            
+                Me.Caption = Classificacao + " " + Descricao: DoEvents
+
+                SQL = "INSERT INTO ContSpedEcfPlano (Classificacao,Descricao,Inicial,Final,Ordem,Tipo,Superior,Nivel,Natureza) VALUES ("
+                SQL = SQL + MSqlStr(Classificacao) + "," + Chr(13)
+                SQL = SQL + MSqlStr(Descricao) + "," + Chr(13)
+                SQL = SQL + MSqlDat(Inicial) + "," + Chr(13)
+                SQL = SQL + MSqlDat(Final) + "," + Chr(13)
+                SQL = SQL + MSqlStr(Ordem) + "," + Chr(13)
+                SQL = SQL + MSqlStr(Tipo) + "," + Chr(13)
+                SQL = SQL + MSqlStr(Superior) + "," + Chr(13)
+                SQL = SQL + MSqlStr(Nivel) + "," + Chr(13)
+                SQL = SQL + MSqlStr(Natureza) + ")" + Chr(13)
+                AbreTabela.SqlSELECT (SQL)
+            End If
+        End If
+    Wend
+    Close
+    '****************************************************************************************************************************
+    SQL = " SELECT Classificacao,Descricao FROM ContSpedEcfPlano ORDER BY Classificacao"
+    Set TblCons = AbreTabela.SqlSELECT(SQL)
+    If Not (TblCons.EOF) Then
+       TblCons.MoveFirst
+       Ordem = 0
+       While Not (TblCons.EOF)
+            Ordem = Ordem + 1
+            SQL = " UPDATE ContSpedEcfPlano SET" + Chr(13)
+            SQL = SQL + " Ordem = " + MSqlStr(Ordem) + Chr(13)
+            SQL = SQL + " WHERE Classificacao = " + MSqlStr(TblCons("Classificacao")) + Chr(13)
+            AbreTabela.SqlSELECT (SQL)
+            Me.Caption = TblCons("Classificacao") + "-" + TblCons("Descricao")
+            TblCons.MoveNext
+       Wend
+    End If
+    Set TblCons = Nothing
+    
+    Me.Caption = "Ajustando Classificações ...": DoEvents
+    
+    
+    SQL = " UPDATE ContSpedEcfPlano SET" + Chr(13)
+    SQL = SQL + " Descricao = TRIM(Descricao)"
+    AbreTabela.SqlSELECT (SQL)
+    '****************************************************************************************************************************
+    SQL = " UPDATE " + "T" + UsuarioCodigo + "_X_SpedEcfTmp SET" + Chr(13)
+    SQL = SQL + " SpedEcf = NULL" + Chr(13)
+    SQL = SQL + " WHERE SpedEcf NOT IN (SELECT Classificacao FROM ContSpedEcfPlano)"
+    AbreTabela.SqlSELECT (SQL)
+    '****************************************************************************************************************************
+    SQL = " UPDATE ContPlano P SET" + Chr(13)
+    SQL = SQL + " P.SpedEcf = (SELECT D.SpedEcf" + Chr(13)
+    SQL = SQL + "              FROM " + "T" + UsuarioCodigo + "_X_SpedEcfTmp D" + Chr(13)
+    SQL = SQL + "              WHERE P.Redutor = D.Redutor" + Chr(13)
+    SQL = SQL + "              AND   D.SpedEcf IS NOT NULL" + Chr(13)
+    SQL = SQL + "             )" + Chr(13)
+    SQL = SQL + " WHERE" + Chr(13)
+    SQL = SQL + " EXISTS (SELECT 1 FROM " + "T" + UsuarioCodigo + "_X_SpedEcfTmp D" + Chr(13)
+    SQL = SQL + "         WHERE P.Redutor = D.Redutor" + Chr(13)
+    SQL = SQL + "         AND   D.SpedEcf IS NOT NULL" + Chr(13)
+    SQL = SQL + "        )" + Chr(13)
+    AbreTabela.SqlSELECT (SQL)
+    '****************************************************************************************************************************
+    SQL = " DROP TABLE " + "T" + UsuarioCodigo + "_X_SpedEcfTmp"
+    AbreTabela.SqlSELECT (SQL)
+    '****************************************************************************************************************************
+    Me.Caption = Titulo
+    Screen.MousePointer = 0
+End Sub
+Private Sub Form_Unload(Cancel As Integer)
+    ServerOk = ""
+End Sub

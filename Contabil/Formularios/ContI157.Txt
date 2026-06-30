@@ -1,0 +1,5 @@
+Conta@Conta@A20@F1@TIPOVARCHAR2
+Empresa@Empresa@##@F1@TIPOVARCHAR2
+Saldoinicial@Saldoinicial@999999999999#,##@TIPONUMBER
+Dc@Dc@A1@TIPOVARCHAR2
+

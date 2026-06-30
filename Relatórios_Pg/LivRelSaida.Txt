@@ -1,0 +1,2 @@
+Registro de Padrão                      LivSaidaC.rpt
+Registro de Saída-Dat/Reg/Esp/TMov/Aliq LivSaidaCI.rpt

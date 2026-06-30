@@ -1,0 +1,1 @@
+ALTER TABLE CadEmpresaIntegracao     ADD    (AjusteAutomaticoContabil            VARCHAR2(1));

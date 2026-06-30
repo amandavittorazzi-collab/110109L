@@ -1,0 +1,4 @@
+Titulo                                  NomedoRpt
+1-Razao Saldos Diários                  ContRazaoConta.rpt
+2-Razao Analitico                       ContRazaoAnalitico.rpt
+3-Razao Conta Débito Crédito            ContRazaoContaDCS.rpt

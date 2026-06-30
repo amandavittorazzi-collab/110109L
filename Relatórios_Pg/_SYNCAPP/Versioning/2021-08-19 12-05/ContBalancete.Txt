@@ -1,0 +1,8 @@
+Titulo                                  NomedoRpt
+*Balancete                              ContBalancete.rpt
+*Balancete Trimestral                   ContBalanceteTri.rpt
+*Balancete Cumulativo                   ContBalanceteCum.rpt
+*Balancete Periodo                      ContBalancetePer.rpt
+*Balanco Patrimonial                    ContBalanco.rpt
+*Balanco Patrimonial Sintético          ContBalSintetico.rpt
+»Balancete em Excel                     ContBalancete.rpt
